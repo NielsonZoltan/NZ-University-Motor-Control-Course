@@ -1,5 +1,6 @@
 {
-  "newFileLocation": "root",
+  "newFileLocation": "folder",
   "useMarkdownLinks": false,
-  "showUnsupportedFiles": false
+  "showUnsupportedFiles": false,
+  "newFileFolderPath": "concepts"
 }

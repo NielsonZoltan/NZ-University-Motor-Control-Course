@@ -1,16 +1,28 @@
-# NZ University
+# NZ Motor Control Course
 
-Nielson Zoltan's internal course notes, kept as an **Obsidian vault**: open this folder with *Open folder as vault*.
-Plain markdown, so it also reads fine on GitHub or in any editor.
+NZ University's motor-control course. It follows the [Embedded C Course](https://github.com/NielsonZoltan/NZ-University-Embedded-C-Course)
+(do that first: timers, interrupts and ADC from it are used here) and has two halves that link to each other:
 
-- Start at [[Motor Control - Map]].
-- One note per concept, linked with `[[wikilinks]]`. A link to a note that doesn't exist yet is fine: it marks a topic
-  still to write (Obsidian shows it greyed; click it to create the note).
-- Interactive pages (sliders, simulations) are listed in [[Interactive Pages]] and linked from the notes they explain.
-- New note: copy `_templates/Concept.md` (or set `_templates` as the Templates folder in Obsidian's settings).
+- **Concepts** (`concepts/`): one note per idea, linked like a wiki, with "Check yourself" questions and a "My notes"
+  section for your own words. Start at [[Motor Control - Map]].
+- **Labs** (`labs/`): hands-on tasks on real hardware, in the same style as the C course's weeks (tasks, concepts,
+  example code). See [labs/README.md](labs/README.md).
+- **Interactive pages**: sliders and simulations for the ideas that are easier to see than read; listed in
+  [[Interactive Pages]].
 
-## Conventions
-- Each concept note: **The idea** (plain words), **Why it matters**, **In our designs** (MONK boards, decision IDs),
-  **Check yourself** (a question or two), **My notes** (yours, free-form), **Sources**.
-- Cite datasheets by document number and section (e.g. RM0486 Rev 4 57.2), as in the project repos.
-- `status:` in the frontmatter: `seed` (started), `solid` (reviewed by a person), `stub`.
+## Reading it
+The whole repo is an **Obsidian vault**: in Obsidian, *Open folder as vault* on this folder. `[[Links]]` jump between
+notes, the graph view shows how concepts connect, and a link to a note not written yet shows grey (click it to create
+it). It's all plain markdown, so GitHub and any editor read it too, minus the link jumping.
+
+## Writing notes
+- New concept: use the template in `_templates/Concept.md` (Obsidian: *Insert template*); it lands in `concepts/`.
+- Sections: The idea, Why it matters, In our designs, Check yourself, My notes, Sources.
+- Cite datasheets by document number and section (e.g. RM0486 Rev 4 57.2).
+- `status:` in the frontmatter: `stub`, `seed` (written, not reviewed), `solid` (reviewed by a person).
+
+## Hardware
+- Labs 1–4: the C course's **NUCLEO-L412KB** (its TIM1 is an advanced timer with complementary outputs; check the pin-out
+  in the L412 datasheet before wiring), a logic analyser or scope, breadboard parts.
+- Labs 5+: a small BLDC motor and a 3-phase gate-driver evaluation board (to be chosen).
+- Later: NZ's own [[MONK Modules]] on a carrier.
