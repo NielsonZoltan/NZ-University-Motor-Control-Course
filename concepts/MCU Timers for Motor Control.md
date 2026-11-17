@@ -25,8 +25,9 @@ Without TIM8, the second inverter can use:
 - **TIM2–5 + a [[Gate Drivers|gate driver]] that makes its own complementary outputs and dead time** (3 PWM inputs per
   inverter). Keeps centre-aligned PWM; loses independent low-side control; fault shutdown must go to the driver's enable
   in hardware.
-- **TIM15/16/17**: dead time and break, but edge-aligned only, which hurts
-  [[Centre-Aligned vs Edge-Aligned PWM|current sampling]]. Not recommended for a main inverter.
+- **TIM15/16/17**: dead time and break in hardware, no extra parts, but edge-aligned only: current samples are less
+  accurate and noisier ([[Centre-Aligned vs Edge-Aligned PWM]]), and three separate timers must be kept in step.
+  Workable for a second inverter, not ideal.
 
 ## In our designs
 - STM32N6: only the VFBGA264 parts (N645/N647/N655/N657 **X0**) have TIM8: all 24 N6 parts checked in CubeMX 6.15.0,

@@ -25,7 +25,8 @@ Current sensing is on the carrier. The F28 also supports isolated [[Sigma-Delta 
 
 ## Check yourself
 - Try the [PWM Current Sampling](https://claude.ai/artifact/6vP9bjD2PcWkJ5Mz3Lei82) page: in edge-aligned mode with
-  A = 70 %, B = 45 %, C = 20 %, is there one sample point where all three read clean?
+  A = 70 %, B = 45 %, C = 20 %, find the range of sample points where all three read clean. Now raise A to 90 %: what
+  happens to that range?
 
 ## My notes
 
