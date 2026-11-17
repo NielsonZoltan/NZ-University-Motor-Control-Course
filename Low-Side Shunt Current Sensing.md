@@ -1,0 +1,34 @@
+---
+tags: [concept, sensing]
+status: seed
+---
+# Low-Side Shunt Current Sensing
+
+## The idea
+A small resistor in each [[Inverter Leg]]'s low side (between Q_L and GND). The voltage across it, amplified, gives the
+phase current. Cheap, and the amplifier sits near ground.
+
+The catch: current flows through the shunt **only while the low-side switch is on**. While the high side conducts, the
+shunt reads nothing. And right after each switching edge the signal rings, so don't sample there either.
+
+So the ADC must sample **inside each phase's low-side window, away from the edges**: ideally its middle.
+
+## Why it matters
+Three phases have three different duty cycles, so three different low-side windows. You want one trigger moment that is
+mid-window for all of them. That's what [[Centre-Aligned vs Edge-Aligned PWM|centre-aligned PWM]] gives you.
+
+When one phase's duty is very high its low-side window gets too short to sample; then measure the other two and use
+[[Two-Shunt Current Reconstruction]].
+
+## In our designs
+Current sensing is on the carrier. The F28 also supports isolated [[Sigma-Delta Modulators]] (SDFM), the N6 its MDF.
+
+## Check yourself
+- Try the [PWM Current Sampling](https://claude.ai/artifact/6vP9bjD2PcWkJ5Mz3Lei82) page: in edge-aligned mode with
+  A = 70 %, B = 45 %, C = 20 %, is there one sample point where all three read clean?
+
+## My notes
+
+
+## Sources
+- Claude walkthrough with Landon, 2026-11-17.
