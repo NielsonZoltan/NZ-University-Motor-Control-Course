@@ -1,0 +1,3 @@
+[submodule "tools/nzu"]
+	path = tools/nzu
+	url = https://github.com/NielsonZoltan/NZ-University-Tools.git

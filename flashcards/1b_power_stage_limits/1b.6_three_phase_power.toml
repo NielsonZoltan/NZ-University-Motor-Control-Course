@@ -1,0 +1,39 @@
+deck = "1b Power Stage Limits::1b.6 Three-Phase Power"
+description = "Real power from a 3-phase inverter. Note: [[Three-Phase Power]]"
+tags = ["power-stage", "three-phase"]
+priority = 1
+
+[[card]]
+guid = "k=z$FHvJ<j"  # permanent Anki ID: don't edit or copy
+front = "Three-phase real power"
+back = '\(P = \sqrt3\, V_{LL,\text{rms}}\, I_{\text{ph,rms}} \cos\varphi\)'
+
+[[card]]
+guid = "F,h(-bK-m/"  # permanent Anki ID: don't edit or copy
+front = "Real vs apparent power"
+back = '''
+Apparent (VA) = V × I
+Real (W) = apparent × cos φ'''
+extra = "Motors typically run at cos φ ≈ 0.85–0.95."
+
+[[card]]
+guid = "yg/_#P,jN|"  # permanent Anki ID: don't edit or copy
+front = "Maximum line-to-line rms voltage from a DC bus with SVPWM"
+back = '\(V_{LL,\text{rms}} = V_{DC}/\sqrt2\)'
+extra = "Sine PWM gets about 87% of that."
+
+[[card]]
+guid = "z:<!>9X)tF"  # permanent Anki ID: don't edit or copy
+front = "rms of a sine wave"
+back = '\(\text{rms} = \text{peak}/\sqrt2\)'
+
+[[card]]
+guid = "tW7{dQ+iCU"  # permanent Anki ID: don't edit or copy
+front = "Y connection: line-to-line vs phase voltage"
+back = '\(V_{LL} = \sqrt3\, V_{\text{phase}}\)'
+
+[[card]]
+guid = "csv!W&d@^q"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Board power shortcut from the DC bus voltage"
+back = '\(P = \sqrt{3/2}\; V_{DC}\, I_{\text{ph,rms}} \cos\varphi \approx 1.22\, V_{DC}\, I \cos\varphi\)'
