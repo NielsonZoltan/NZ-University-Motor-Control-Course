@@ -1,0 +1,66 @@
+deck = "1b Power Stage Limits::1b.2 Thermal Resistance"
+description = "Thermal Ohm's law and the junction-to-ambient chain. Note: [[Thermal Resistance]]"
+tags = ["power-stage", "thermal"]
+priority = 1
+
+[[card]]
+guid = "g1wDpJDdsV"  # permanent Anki ID: don't edit or copy
+front = "Thermal Ohm's law"
+back = '\(\Delta T = P \cdot R_\theta\)'
+extra = "°C = W × °C/W"
+
+[[card]]
+guid = "u3ako&*Sux"  # permanent Anki ID: don't edit or copy
+front = "Thermal equivalents of voltage, current and resistance"
+back = '''
+Voltage → temperature difference ΔT (°C)
+Current → heat flow, i.e. power P (W)
+Resistance → thermal resistance R_θ (°C/W)'''
+
+[[card]]
+guid = "Gj6qfcQ9o9"  # permanent Anki ID: don't edit or copy
+front = "Junction temperature from ambient, through the series chain"
+back = '\(T_J = T_A + P\,(R_{\theta JC} + R_{\theta CA})\)'
+extra = "Series thermal resistances add."
+
+[[card]]
+guid = "E-q8vI5ESz"  # permanent Anki ID: don't edit or copy
+front = "Maximum power a FET can dissipate (formula)"
+back = '\(P_{\max} = \dfrac{T_{J,\max} - T_A}{R_{\theta JC} + R_{\theta CA}}\)'
+
+[[card]]
+guid = "zVh53(kU%#"  # permanent Anki ID: don't edit or copy
+front = "What does a datasheet's P_tot assume?"
+back = 'Case held at 25 °C: a perfect heatsink, R_θCA = 0. So \(P_{tot} = (T_{J,\max} - 25)/R_{\theta JC}\).'
+extra = "No real board achieves it. Rigid FET: 150 / 0.40 = 375 W."
+
+[[card]]
+guid = "h{UjEDMduD"  # permanent Anki ID: don't edit or copy
+front = "Typical or max R_θJC for a limit calculation?"
+back = "Max. Design for the worst part you might receive."
+
+[[card]]
+guid = "BKJ83WWj:o"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "R_θJC vs R_θJA vs Z_th"
+back = '''
+R_θJC: junction to case (inside the package)
+R_θJA: junction to ambient air (whole path; depends on the board)
+Z_th: transient thermal impedance, for short pulses (a graph)'''
+
+[[card]]
+guid = "t|yqRKZIOH"  # permanent Anki ID: don't edit or copy
+front = "Which resistance in the thermal chain sets the limit?"
+back = "The biggest one. ΔT splits across the chain like voltage across a divider."
+
+[[card]]
+guid = "gXBn,8AP)Y"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "Rth, R_θJC, R_th(j-c), R_thJC: same or different?"
+back = "Same quantity (junction-to-case thermal resistance), different notations."
+
+[[card]]
+guid = "hY2oirBPS7"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Is T_C (case temperature) a datasheet value?"
+back = "No. It's set by your board and cooling."

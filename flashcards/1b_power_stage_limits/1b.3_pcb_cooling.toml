@@ -1,0 +1,40 @@
+deck = "1b Power Stage Limits::1b.3 PCB Cooling"
+description = "Cooling SMD power packages through PCB copper. Note: [[PCB Cooling for SMD Power Packages]]. Source: Infineon AN-2021-02"
+tags = ["power-stage", "thermal", "pcb"]
+priority = 2
+
+[[card]]
+guid = "n,T+`.)T67"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Typical R_θCA for a D2PAK on PCB copper only"
+back = "Tens of °C/W: about 35–50 °C/W in Infineon AN-2021-02."
+extra = "Compare R_θJC < 1 °C/W. The board side dominates."
+
+[[card]]
+guid = "k4,[i$L3/4"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Biggest layout lever for cooling a D2PAK on a PCB"
+back = "Copper area on the drain tab."
+extra = "Above about 200 mm² (3× the pad), extra layers and copper weight barely help."
+
+[[card]]
+guid = "H4)A*=sJ0|"  # permanent Anki ID: don't edit or copy
+front = "Why doesn't a 10-layer board cool better if it has few thermal vias?"
+back = "Vias are the heat path to the inner layers. Without them the inner layers sit idle."
+
+[[card]]
+guid = "BSH9c-<;7I"  # permanent Anki ID: don't edit or copy
+front = "Best thermal via diameter in Infineon's D2PAK study"
+back = "0.4 mm."
+extra = "0.3 mm has too little copper; 0.5 mm has too much air in the hole."
+
+[[card]]
+guid = "zA!fSbt59V"  # permanent Anki ID: don't edit or copy
+front = "Cost of solder mask over the thermal copper"
+back = "About +4 °C/W."
+
+[[card]]
+guid = "NV8l%BNgr^"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "More layers vs thicker copper: which helps more, and when?"
+back = "More layers. It only matters when the copper area is small."
