@@ -1,0 +1,3 @@
+name = "NZ Motor Control"
+# deck_root = "NZ Motor Control"   # Anki root deck (defaults to name)
+# flashcards = "flashcards"        # folder of *.toml card files

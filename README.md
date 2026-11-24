@@ -9,6 +9,12 @@ NZ University's motor-control course. It follows the [Embedded C Course](https:/
   example code). See [labs/README.md](labs/README.md).
 - **Interactive pages**: sliders and simulations for the ideas that are easier to see than read; listed in
   [[Interactive Pages]].
+- **Flashcards** (`flashcards/`): Anki cards for the formulas and rules worth memorising. See
+  [flashcards/README.md](flashcards/README.md).
+
+## Tools
+The shared [NZ University tools](https://github.com/NielsonZoltan/NZ-University-Tools) (Anki sync, new-course
+scaffold, note template) are a git submodule at `tools/nzu`. After cloning: `git submodule update --init`.
 
 ## Reading it
 The whole repo is an **Obsidian vault**: in Obsidian, *Open folder as vault* on this folder. `[[Links]]` jump between
