@@ -1,0 +1,33 @@
+deck = "1b Power Stage Limits::1b.1 Datasheet Ratings"
+description = "Reading datasheet numbers under their conditions. Note: [[Reading Datasheet Ratings]]"
+tags = ["power-stage", "datasheet"]
+priority = 2
+
+[[card]]
+guid = "t@a_UT3`2x"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Typical vs max on a datasheet: which do you design to?"
+back = "The guaranteed limit (max or min). Typical is an average part."
+
+[[card]]
+guid = "L?,e]5}hes"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "What are absolute maximum ratings?"
+back = "Survival limits, not operating points."
+extra = "Rigid board: the FET is rated 750 V; the bus runs at 270 V."
+
+[[card]]
+guid = "b,2E,#L&~1"  # permanent Anki ID: don't edit or copy
+front = "What does a rating \"at T_C = 25 °C\" mean?"
+back = "Best case: the case is held at 25 °C by a perfect heatsink. Look for the derated line too (e.g. T_C = 100 °C)."
+
+[[card]]
+guid = "uJ/H(|&ypK"  # permanent Anki ID: don't edit or copy
+front = "Before using any datasheet number, read…?"
+back = "Its test conditions (temperature, voltage, current, gate drive, external parts) and the footnotes."
+extra = "Footnotes hold things like \"limited by bond wires\" or \"energies include the snubber\"."
+
+[[card]]
+guid = "t26+E01##,"  # permanent Anki ID: don't edit or copy
+front = "Units of datasheet switching energies, and the copy-paste trap?"
+back = "µJ. The µ often disappears when copying from a PDF, so 220 µJ reads as \"220 J\"."

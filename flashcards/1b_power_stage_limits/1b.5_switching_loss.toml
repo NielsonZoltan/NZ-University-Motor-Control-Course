@@ -1,0 +1,32 @@
+deck = "1b Power Stage Limits::1b.5 Switching Loss"
+description = "Loss at each turn-on and turn-off. Note: [[Switching Loss]]"
+tags = ["power-stage", "loss"]
+priority = 1
+
+[[card]]
+guid = "bai<gwqlw)"  # permanent Anki ID: don't edit or copy
+front = "Switching loss formula"
+back = '\(P_{sw} = f_{sw}\,(E_{on} + E_{off})\)'
+
+[[card]]
+guid = "Lh[.&mMiHP"  # permanent Anki ID: don't edit or copy
+front = "Scaling datasheet switching energy to your conditions"
+back = '\(E \approx E_{\text{test}} \cdot \dfrac{V}{V_{\text{test}}} \cdot \dfrac{I}{I_{\text{test}}}\)'
+extra = "Use the hot row of the table (e.g. 150 °C)."
+
+[[card]]
+guid = "j3tH:2b&y^"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Average switched current in a sine-wave inverter (for switching loss)"
+back = '\(I_{pk}/\pi\)'
+
+[[card]]
+guid = "mYfn22q-xf"  # permanent Anki ID: don't edit or copy
+front = "Electrical frequency from motor speed"
+back = '\(f_{\text{elec}} = \dfrac{\text{rpm}}{60} \times \text{pole pairs}\)'
+
+[[card]]
+guid = "f@U@<q#@ep"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Rule of thumb: switching frequency vs electrical frequency"
+back = '\(f_{sw} \gtrsim 10\text{–}20 \times f_{\text{elec}}\)'

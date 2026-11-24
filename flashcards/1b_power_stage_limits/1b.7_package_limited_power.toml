@@ -1,0 +1,47 @@
+deck = "1b Power Stage Limits::1b.7 Package-Limited Power"
+description = "Putting it together: the board's real power rating. Note: [[Package-Limited Power]]"
+tags = ["power-stage", "power-limit"]
+priority = 2
+
+[[card]]
+guid = "xn^VUd--~a"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Chain from heat path to board power"
+back = '\(R_\theta \rightarrow P_{\text{diss,max}} \rightarrow I_{\max} \rightarrow P_{\text{board}}\)'
+
+[[card]]
+guid = "Jx|{|9pB6x"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Power handled vs power dissipated"
+back = '''
+Handled = V_DC × I, flowing through to the motor (want large).
+Dissipated = conduction + switching loss, as heat (want small).'''
+extra = "The small one limits the large one."
+
+[[card]]
+guid = "J2rr])8lj]"  # permanent Anki ID: don't edit or copy
+front = "Why isn't V_max × I_max a power rating?"
+back = "It skips the thermal steps."
+extra = "Rigid board: 500 V × 100 A = 50 kW naive; about 5–6 kW once heat is counted."
+
+[[card]]
+guid = "weSuYWStje"  # permanent Anki ID: don't edit or copy
+front = "Board power vs allowed dissipation"
+back = '\(P_{\text{board}} \propto I \propto \sqrt{P_{\text{diss}}}\)'
+
+[[card]]
+guid = "y]tC.N}Q%<"  # permanent Anki ID: don't edit or copy
+front = "Limits to check for a power stage (take the lowest)"
+back = "Thermal (R_θ), current rating I_D (often the bond wires), voltage rating, PCB copper."
+
+[[card]]
+guid = "l5]wIp-AYL"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "D2PAK-7L (TO-263-7) FET pinout (UJ4SC075009B7S)"
+back = "Pin 1 gate · pin 2 Kelvin source · pins 3–7 source · tab = drain"
+
+[[card]]
+guid = "qoEb(i;XX8"  # permanent Anki ID: don't edit or copy
+priority = 3
+front = "What is a Kelvin source pin for?"
+back = "A separate source connection used only as the gate driver's return, so the main current's voltage drop doesn't disturb the gate drive."

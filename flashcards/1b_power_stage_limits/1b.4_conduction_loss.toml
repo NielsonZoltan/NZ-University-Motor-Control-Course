@@ -1,0 +1,49 @@
+deck = "1b Power Stage Limits::1b.4 Conduction Loss"
+description = "I²R loss in a conducting FET. Note: [[Conduction Loss]]"
+tags = ["power-stage", "loss"]
+priority = 1
+
+[[card]]
+guid = "e2[*-`gf<z"  # permanent Anki ID: don't edit or copy
+front = "Conduction loss formula"
+back = '\(P_{\text{cond}} = I_{\text{rms}}^2 \cdot R_{DS(on)}(T_J)\)'
+
+[[card]]
+guid = "lTmX]Q{5A|"  # permanent Anki ID: don't edit or copy
+front = "Three forms of electrical power"
+back = '\(P = VI = I^2R = V^2/R\)'
+
+[[card]]
+guid = "p_f2-lgS/9"  # permanent Anki ID: don't edit or copy
+front = "Which R_DS(on) do you use for losses?"
+back = "The hot value at the operating junction temperature."
+extra = "It roughly doubles from 25 to 175 °C (UJ4SC075009B7S: 9 → 19.4 mΩ)."
+
+[[card]]
+guid = "Q3&xVqWUD7"  # permanent Anki ID: don't edit or copy
+front = "Linear interpolation between two datasheet points"
+back = '\(R(T) = R_1 + (R_2 - R_1)\dfrac{T - T_1}{T_2 - T_1}\)'
+extra = "Use only neighbouring points: the curve isn't a straight line."
+
+[[card]]
+guid = "LOCL6&Xqz."  # permanent Anki ID: don't edit or copy
+front = "Allowed current vs allowed heat"
+back = '\(I = \sqrt{P/R}\)'
+extra = "Twice the cooling gives only √2 ≈ 1.41× the current."
+
+[[card]]
+guid = "c%Xu3[]3/_"  # permanent Anki ID: don't edit or copy
+front = "n identical FETs in parallel: loss per FET?"
+back = "Each carries I/n, so each one's loss drops by n². The total drops by n."
+
+[[card]]
+guid = "zt3f<T.dlh"  # permanent Anki ID: don't edit or copy
+front = "Phase current vs per-FET rms current in a half-bridge"
+back = '\(I_{\text{ph,rms}} \approx \sqrt2\, I_{\text{FET,rms}}\)'
+extra = "Each FET carries about half of the I²."
+
+[[card]]
+guid = "BwSDfYMy/."  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Why iterate when finding junction temperature and loss?"
+back = "R_DS(on) depends on T_J, which depends on the loss. Guess, compute, repeat: it settles in 2 or 3 rounds."
