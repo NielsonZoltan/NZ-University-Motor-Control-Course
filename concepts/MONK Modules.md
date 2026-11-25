@@ -12,7 +12,9 @@ carrier footprint, so a carrier works with either:
 
 Concepts that show up in the design: [[Complementary PWM]] (TIM1/TIM8 vs ePWM), [[Break Input and Safe State]]
 (`PS_nFAULT`), [[Low-Side Shunt Current Sensing]] (ADC on the carrier, dividers for the N6 per MN-04b),
-[[Sigma-Delta Modulators]] (MDF / SDFM), [[Hall Sensors]], [[Quadrature Encoders]].
+[[Sigma-Delta Modulators]] (MDF / SDFM), [[Hall Sensors]], [[Quadrature Encoders]]. The F28386D board's power stage adds
+[[Gate Drivers]], [[Isolation Tiers and Creepage]], [[Isolated Amplifiers]], [[Inline Shunt Current Sensing]] and
+[[Hardware Overcurrent Trip]].
 
 ## My notes
 
