@@ -12,4 +12,7 @@ hand in) and `examples/`, like the C course's weeks. Only the outline exists so 
 | 5. Spin a motor (six-step) | Six-step commutation from hall sensors through a gate-driver board | [[Inverter Leg]], [[Hall Sensors]] | BLDC + driver eval board |
 | 6. Field-oriented control | Clarke/Park, two PI current loops, SVM | [[Field-Oriented Control]], [[Clarke and Park Transforms]] | same |
 
+For lab 6, follow TI's Universal Lab build levels (SPRUJ26A §3.5): offsets and PWM check, open-loop spin, current
+loop, speed loop; run [[Motor Identification]] first. Reading order in [[Sources and Reading]].
+
 Use [PWM Current Sampling](https://claude.ai/artifact/6vP9bjD2PcWkJ5Mz3Lei82) before lab 3.
