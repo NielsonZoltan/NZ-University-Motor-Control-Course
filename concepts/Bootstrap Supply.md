@@ -21,6 +21,8 @@ on, the switch node rises to Vbus and the cap rises with it, so the high-side dr
 - **At start-up the cap is empty:** precharge by turning the low sides on briefly.
 - **With PWM off, the rail decays.**
 
+Not to be confused with a bootstrap (strap) *pin*: see [[Straps]].
+
 ## Why it matters
 It removes three isolated supplies from a 3-phase inverter, at the cost of firmware rules.
 

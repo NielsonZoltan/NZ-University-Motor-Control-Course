@@ -8,7 +8,7 @@ status: seed
 A pair of PWM outputs for one [[Inverter Leg]]: the low-side signal is the inverse of the high-side one, with
 [[Dead Time]] cut out of each edge. On STM32 advanced timers the pair is **CHx** and **CHxN**.
 
-Firmware writes **one** number (the duty cycle); the timer produces both outputs, already inverted, with the dead time
+Firmware writes **one** number (the [[PWM and Duty Cycle|duty cycle]]); the timer produces both outputs, already inverted, with the dead time
 inserted, so the pair can never overlap.
 
 ## Why it matters

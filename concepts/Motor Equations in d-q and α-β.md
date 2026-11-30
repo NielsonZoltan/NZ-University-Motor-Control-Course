@@ -16,7 +16,7 @@ $$v_q = R_s i_q + L_q\frac{di_q}{dt} + \omega_e L_d i_d + \omega_e\lambda_{pm}$$
 |---|---|
 | $R_s i$ | Resistive drop |
 | $L\,di/dt$ | Voltage to change the current |
-| $\omega_e L i$ | Cross-coupling, an artifact of the rotating frame. Software cancels it ("decoupling") |
+| $\omega_e L i$ | Cross-coupling, an artifact of the rotating frame. Software cancels it ("decoupling"), leaving an R-L plant per axis ([[PI Current Loop Tuning]]) |
 | $\omega_e\lambda_{pm}$ | [[Back-EMF]]; only in the q row |
 
 Flux: $\psi_d = L_d i_d + \lambda_{pm}$, $\psi_q = L_q i_q$. Inductance is the amps → flux factor.

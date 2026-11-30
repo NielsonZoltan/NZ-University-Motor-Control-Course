@@ -13,7 +13,7 @@ interrupt or a halted debugger can't delay it.
   Motor current then decays through the FET body diodes.
 - Some drives choose **all low-side FETs on** instead (shorts the windings: active braking). Same mechanism.
 - Outputs stay off until firmware re-arms them (STM32: the MOE bit, main output enable). A fault can't clear itself and
-  restart the bridge.
+  restart the bridge. The carrier does the same outside the MCU: [[Fault Latch]].
 
 ## Why it matters
 A short-circuit or shoot-through destroys FETs in microseconds; firmware reaction time (an interrupt) is too slow and not

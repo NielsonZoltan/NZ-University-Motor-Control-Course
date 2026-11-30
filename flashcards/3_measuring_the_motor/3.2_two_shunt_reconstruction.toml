@@ -1,0 +1,33 @@
+deck = "3 Measuring the Motor::3.2 Two-Shunt Reconstruction"
+description = "Two currents are enough for a three-wire motor. Note: [[Two-Shunt Current Reconstruction]]"
+tags = ["sensing"]
+priority = 1
+
+[[card]]
+guid = "v0}48l,mKi"  # permanent Anki ID: don't edit or copy
+front = "Three-wire motor: the current rule that makes two shunts enough"
+back = '\(i_a + i_b + i_c = 0 \Rightarrow i_c = -(i_a + i_b)\)'
+
+[[card]]
+guid = "p*<yZi0Gbu"  # permanent Anki ID: don't edit or copy
+front = "Three low-side shunts: which two phases do you sample each period?"
+back = "The two with the lowest duty (longest low-side windows); compute the third."
+
+[[card]]
+guid = "K90Nt2s1x-"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Maximum duty for a measurable low-side shunt"
+back = '\(D_{max} = 1 - t_{min}/T\)'
+extra = "t_min = ringing + amplifier settling + ADC sample (+ sigma-delta filter delay)."
+
+[[card]]
+guid = "N^~>@fW4};"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Clarke with only i_a and i_b measured (amplitude-invariant)"
+back = '\(i_\alpha = i_a,\quad i_\beta = (i_a + 2 i_b)/\sqrt3\)'
+
+[[card]]
+guid = "jjZKT`[7RN"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "When does i_a + i_b + i_c = 0 fail?"
+back = "A ground fault (leakage to chassis) or a connected neutral. With three shunts, a non-zero sum is a fault check."
