@@ -1,0 +1,43 @@
+deck = "1 Power Stage::1.5 Gate Driver Inputs"
+description = "3-wire vs 6-wire gate driver inputs. Note: [[Gate Driver Inputs - 3-Wire vs 6-Wire]]"
+tags = ["power-stage", "gate-driver"]
+priority = 2
+
+[[card]]
+guid = "geH]uEscY!"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "6-wire vs 3-wire gate drive: wires per inverter leg?"
+back = '''
+6-wire (dual input): 2 per leg, one per switch.
+3-wire (single input): 1 per leg; the driver makes the complement and dead time.'''
+
+[[card]]
+guid = "g{@T<~MS~`"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "What can 6-wire do that 3-wire can't?"
+back = "Turn both switches of one leg off: a floating phase (six-step drive, back-EMF zero-crossing sensing)."
+
+[[card]]
+guid = "s1o@ivcboi"  # permanent Anki ID: don't edit or copy
+front = "Does FOC need 6-wire gate drive?"
+back = "No. FOC with SVM switches all three legs complementary all the time, so 3-wire is enough."
+
+[[card]]
+guid = "dQC2)s*xg+"  # permanent Anki ID: don't edit or copy
+front = "NCV51563 ANB pin: low vs high?"
+back = '''
+Low: dual input (INA → OUTA, INB → OUTB).
+High: single input, complementary outputs from INA; INB ignored.'''
+extra = "ANB has a ~3.3 ms filter: a static strap. NCV51563/D Rev 1 p. 22. Carrier default: ANB low (CR-03)."
+
+[[card]]
+guid = "ziKcz9`ogk"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "NCV51563 dead-time resistor formula"
+back = '\(t_{DT}\,(\text{ns}) = 10 \times R_{DT}\,(\text{k}\Omega)\)'
+extra = "It sets a hardware minimum: a longer gap from the MCU passes unchanged. NCV51563/D Rev 1 p. 20, 25."
+
+[[card]]
+guid = "Nz)`/.1r##"  # permanent Anki ID: don't edit or copy
+front = "In 3-wire mode, where does the dead time come from?"
+back = "Only from the gate driver (its DT resistor), so that value must be right for the FETs."

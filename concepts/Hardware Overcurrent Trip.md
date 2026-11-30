@@ -23,7 +23,8 @@ bridge by itself after the fault clears.
 ## In our designs
 F28386D board: the UCC21520 [[Gate Drivers|gate drivers]] have no fault pin, so protection is CMPSS on the isolated-amp
 current signals, SDFM comparators on the bitstreams, CMPSS7 on Vbus (overvoltage while braking) and PS_nFAULT (GPIO9 →
-TZ1) from the power stage. DRV_DIS is a second, independent off path.
+TZ1) from the power stage. DRV_DIS is a second, independent off path. On the MONK carrier the fault line also clears a
+hardware [[Fault Latch]] that holds the drivers off until firmware re-arms.
 
 ## Check yourself
 - Why latch the trip instead of letting it clear when the current drops?

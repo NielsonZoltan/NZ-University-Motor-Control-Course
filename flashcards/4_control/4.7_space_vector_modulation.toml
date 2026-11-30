@@ -1,0 +1,41 @@
+deck = "4 Control::4.7 Space Vector Modulation"
+description = "Switch states, the hexagon, the 2/√3 gain. Note: [[Space Vector Modulation]]"
+tags = ["control", "pwm", "svm"]
+priority = 1
+
+[[card]]
+guid = "N^q1-Is56}"  # permanent Anki ID: don't edit or copy
+front = "How many switch states does a 3-phase inverter have? How many are active?"
+back = "8 (2³): 6 active vectors and 2 zero vectors (000, 111)."
+
+[[card]]
+guid = "e2=)ez<yZp"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Length of an active space vector (amplitude-invariant α-β)"
+back = '\(\tfrac23 V_{DC}\)'
+extra = "The six of them are the corners of a hexagon, 60° apart."
+
+[[card]]
+guid = "sY_KYgBwrB"  # permanent Anki ID: don't edit or copy
+front = "Largest phase-voltage peak in the linear range: SVM vs sine PWM"
+back = '''
+SVM: \(V_{DC}/\sqrt3\)
+Sine PWM: \(V_{DC}/2\)'''
+
+[[card]]
+guid = "e?[JDg6q_w"  # permanent Anki ID: don't edit or copy
+front = "SVM voltage gain over sine PWM"
+back = '\(2/\sqrt3 \approx 1.155\) (15.5 % more)'
+
+[[card]]
+guid = "O*`wA7,W~_"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Min-max (common-mode) injection offset"
+back = '\(v_{off} = -\tfrac12\,(\max + \min)\) of \(v_a, v_b, v_c\), added to all three'
+extra = 'Duties then \(D_x = \tfrac12 + (v_x + v_{off})/V_{DC}\): same as splitting the zero-vector time equally.'
+
+[[card]]
+guid = "Ofn=uz@MF%"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "SVM dwell times in one period"
+back = '\(T_1\) and \(T_2\) on the two neighbouring active vectors, \(T_0 = T_s - T_1 - T_2\) on the zero vectors'

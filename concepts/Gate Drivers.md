@@ -24,7 +24,8 @@ What a motor-control gate driver typically adds:
 
 **Inputs:** a dual-input driver takes one signal per switch (INA/INB, "6-wire" for three legs); a single-input driver
 takes one PWM per leg and makes the complement and dead time itself ("3-wire"). 6-wire keeps the option of turning both
-switches off (a floating phase, needed for six-step and back-EMF sensing).
+switches off (a floating phase, needed for six-step and back-EMF sensing). More in
+[[Gate Driver Inputs - 3-Wire vs 6-Wire]].
 
 ## Why it matters
 It's the last thing between firmware and the power stage, and the most common place to add hardware protection.
@@ -36,7 +37,9 @@ It's the last thing between firmware and the power stage, and the most common pl
   [[Hardware Overcurrent Trip|CMPSS and SDFM trips]].
 - Pick the UVLO variant to match the MOSFET gate drive (8 V UVLO for 10–12 V MOSFETs).
 - Don't name nets after the driver's VDDA/VSSA pins: they'd collide with the MCU's analog rail names.
-- The MONK carrier's NCV51563 (single-input ANB option, DT pin at 10 ns/kΩ) is still to be written up here.
+- **MONK carrier:** onsemi NCV51563 ×6, one per leg (CR-02). DT resistor sets a hardware minimum dead time,
+  t_DT = 10 ns × RDT (kΩ); the ANB [[Straps|strap]] picks dual or single input; ENA is not latching, so the carrier adds
+  a [[Fault Latch]] (NCV51563/D Rev 1 p. 3, 22, 25, via the carrier's datasheet facts). Full write-up still to do.
 
 ## Check yourself
 - Why does the high-side gate need a supply that floats with the switch node?

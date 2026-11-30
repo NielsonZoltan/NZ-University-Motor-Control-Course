@@ -1,0 +1,37 @@
+deck = "2 Making the PWM::2.1 PWM and Duty Cycle"
+description = "Duty cycle, average voltage, switching frequency. Note: [[PWM and Duty Cycle]]"
+tags = ["pwm"]
+priority = 1
+
+[[card]]
+guid = "|V*DEG~E*"  # permanent Anki ID: don't edit or copy
+front = "Duty cycle definition"
+back = '\(D = t_{on}/T\)'
+
+[[card]]
+guid = "L#,}IoUeCL"  # permanent Anki ID: don't edit or copy
+front = "Average phase voltage of an inverter leg at duty D"
+back = '\(\bar v = D\,V_{bus}\)'
+extra = "Measured from the bus negative, ignoring dead time."
+
+[[card]]
+guid = "hZ~M;Ej9dC"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Raising the switching frequency: what gets better, what gets worse?"
+back = '''
+Better: smaller current ripple, quieter, faster current loop possible.
+Worse: switching loss (f_sw × (E_on + E_off)), less time per period for sampling and maths.'''
+
+[[card]]
+guid = "q~(&<WM~v4"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Why can the same offset be added to all three duties of a 3-phase inverter?"
+back = "A three-wire motor only sees the differences between the legs; a common offset only moves the common-mode voltage."
+extra = "Space vector modulation uses exactly this freedom."
+
+[[card]]
+guid = "dvZ12>@t>G"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Peak-to-peak current ripple of one leg into inductance L"
+back = '\(\Delta I \approx V_{bus}\,D(1-D)/(L\,f_{sw})\), worst at D = 0.5'
+extra = "General practice, not checked against a source; derive it from v = L di/dt."

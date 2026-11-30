@@ -1,0 +1,39 @@
+deck = "4 Control::4.8 PI Current Loop Tuning"
+description = "Gains from motor R and L and a chosen bandwidth. Note: [[PI Current Loop Tuning]]"
+tags = ["control", "pi"]
+priority = 1
+
+[[card]]
+guid = "w`U];>gt1k"  # permanent Anki ID: don't edit or copy
+front = "Current-loop plant per axis (after decoupling)"
+back = '\(G(s) = \dfrac{1}{R + sL}\)'
+
+[[card]]
+guid = "bAC]GweX[:"  # permanent Anki ID: don't edit or copy
+front = "PI current gains by pole-zero cancellation, bandwidth ω_c"
+back = '\(K_p = \omega_c L,\quad K_i = \omega_c R\)'
+extra = "General practice, not checked against a source."
+
+[[card]]
+guid = "k]c=6`H8Gs"  # permanent Anki ID: don't edit or copy
+front = "Pole-zero cancellation: the ratio K_i / K_p equals?"
+back = '\(R/L\)'
+
+[[card]]
+guid = "b):S$*XDjK"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Closed current loop with pole-zero cancellation: what shape and rise time?"
+back = '''First-order lag, bandwidth \(\omega_c\), \(\tau = 1/\omega_c\), 10–90 % rise ≈ \(2.2\,\tau\)'''
+
+[[card]]
+guid = "N!-bw=X:tK"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "Rule of thumb for current-loop bandwidth"
+back = '\(f_c \lesssim f_{PWM}/10\) to \(/20\), and well above the electrical frequency'
+extra = "General practice, not checked against a source. The speed loop sits 5–10 × slower."
+
+[[card]]
+guid = "KHX&D{g2^T"  # permanent Anki ID: don't edit or copy
+priority = 2
+front = "What is integrator windup, and the fix?"
+back = "The output saturates (voltage limit), the error persists and the integrator keeps growing, then overshoots. Fix: clamp to the SVM voltage circle and stop integrating while clamped."

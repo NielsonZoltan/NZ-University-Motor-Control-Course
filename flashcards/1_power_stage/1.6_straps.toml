@@ -1,0 +1,28 @@
+deck = "1 Power Stage::1.6 Straps"
+description = "Configuration pins set by resistors. Note: [[Straps]]"
+tags = ["hardware", "straps"]
+priority = 2
+
+[[card]]
+guid = "c$]usN~(Z7"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "What is a strap (strapping pin)?"
+back = "A pin held high or low by a resistor (or tie) that sets a chip's mode, usually read at reset or power-up."
+
+[[card]]
+guid = "E(iPe?rsbj"  # permanent Anki ID: don't edit or copy
+front = "Two boards strap the same pin, one 10 k up, one 10 k down. Result?"
+back = "About half the supply (≈ 1.65 V at 3.3 V): an undefined level, so an undefined mode."
+extra = "Real case: N6 module on an F28-built carrier, BOOT0 (MN-21)."
+
+[[card]]
+guid = "L@y@YVm!_z"  # permanent Anki ID: don't edit or copy
+front = "MONK carrier MOD_ID strap: what does it select?"
+back = '''
+The TSN switch's CPU port interface.
+Carrier pull-down = RMII (F28, N6 VFBGA178); N6 VFBGA264 pulls it up = RGMII.'''
+
+[[card]]
+guid = "yjQm6SOK(q"  # permanent Anki ID: don't edit or copy
+front = "Bootstrap supply vs strap pin: same thing?"
+back = "No. A bootstrap supply powers the floating high-side driver; a strap pin sets a mode."

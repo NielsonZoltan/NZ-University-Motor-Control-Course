@@ -10,7 +10,9 @@ currents in the rotor's own frame.
 
 $$i_{a,b,c} \xrightarrow{\text{Clarke}} i_{\alpha,\beta} \xrightarrow{\text{Park}(\theta)} i_{d,q} \xrightarrow{\text{PI}} v_{d,q} \xrightarrow{\text{inv. Park}} v_{\alpha,\beta} \xrightarrow{\text{SVPWM}} \text{inverter}$$
 
-- Two PI loops: $i_d \to 0$ (no wasted current along the magnet), $i_q \to$ torque command.
+- Two PI loops: $i_d \to 0$ (no wasted current along the magnet), $i_q \to$ torque command
+  ([[PI Current Loop Tuning]]).
+- The output voltage arrow becomes three duties by [[Space Vector Modulation]].
 - An outer speed loop usually sets the $i_q$ command.
 - It needs the rotor angle $\theta$ every PWM period: from [[Hall Sensors]], an [[Quadrature Encoders|encoder]], or a
   sensorless estimate ([[Sliding Mode Observer]] + [[Phase-Locked Loop]]).

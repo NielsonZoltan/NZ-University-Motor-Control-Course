@@ -23,7 +23,7 @@ period) so the inverters don't switch at the same instant: less DC-bus ripple, s
 
 Without TIM8, the second inverter can use:
 - **TIM2–5 + a [[Gate Drivers|gate driver]] that makes its own complementary outputs and dead time** (3 PWM inputs per
-  inverter). Keeps centre-aligned PWM; loses independent low-side control; fault shutdown must go to the driver's enable
+  inverter, [[Gate Driver Inputs - 3-Wire vs 6-Wire|3-wire]]). Keeps centre-aligned PWM; loses independent low-side control; fault shutdown must go to the driver's enable
   in hardware.
 - **TIM15/16/17**: dead time and break in hardware, no extra parts, but edge-aligned only: current samples are less
   accurate and noisier ([[Centre-Aligned vs Edge-Aligned PWM]]), and three separate timers must be kept in step.

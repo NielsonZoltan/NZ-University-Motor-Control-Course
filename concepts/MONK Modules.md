@@ -14,7 +14,8 @@ Concepts that show up in the design: [[Complementary PWM]] (TIM1/TIM8 vs ePWM), 
 (`PS_nFAULT`), [[Low-Side Shunt Current Sensing]] (ADC on the carrier, dividers for the N6 per MN-04b),
 [[Sigma-Delta Modulators]] (MDF / SDFM), [[Hall Sensors]], [[Quadrature Encoders]]. The F28386D board's power stage adds
 [[Gate Drivers]], [[Isolation Tiers and Creepage]], [[Isolated Amplifiers]], [[Inline Shunt Current Sensing]] and
-[[Hardware Overcurrent Trip]].
+[[Hardware Overcurrent Trip]]. The carrier adds [[Gate Driver Inputs - 3-Wire vs 6-Wire|NCV51563 drivers in 6-wire
+mode]], a [[Fault Latch]] per inverter and [[Straps]] (MOD_ID, BOOT0, ANB).
 
 ## My notes
 
