@@ -32,3 +32,11 @@ it). It's all plain markdown, so GitHub and any editor read it too, minus the li
   in the L412 datasheet before wiring), a logic analyser or scope, breadboard parts.
 - Labs 5+: a small BLDC motor and a 3-phase gate-driver evaluation board (to be chosen).
 - Later: NZ's own [[MONK Modules]] on a carrier.
+
+## License
+
+- **Code** (C sources, scripts, and everything under `tools/`) is under the [MIT License](LICENSE).
+- **Notes and course material** (concept notes, labs, flashcards, READMEs and other text) are under
+  [CC BY 4.0](LICENSE-docs). You may share and adapt them, including commercially, if you credit
+  NZ University (Nielson Zoltan) and link back to this repository.
+- `tools/nzu` is a separate repository ([NZ-University-Tools](https://github.com/NielsonZoltan/NZ-University-Tools)) under its own MIT License.
