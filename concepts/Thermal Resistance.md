@@ -57,4 +57,4 @@ each FET can shed only about 3 W at T_J = 175 °C.
 
 ## Sources
 - onsemi UJ4SC075009B7S/D Rev. 2 (Apr 2025), Maximum Ratings and Thermal Characteristics. NZ Datasheets store: Power Stage.
-- Rigid-board exercise write-up: `Motor-Control/FET-Power-Exercise/fet_max_power.pdf` (Landon, 2026-11-20).
+- Rigid-board exercise write-up: `labs/fet-power-exercise/fet_max_power.pdf` (Landon, 2026-11-20).

@@ -53,6 +53,6 @@ Notes – TI Sensorless FOC (SPRUJ26 eSMO + PLL) Transcription* (full transcript
 |---|---|---|
 | onsemi UJ4SC075009B7S/D Rev. 2 (Apr 2025) | R_θJC, P_tot, R_DS(on) vs T, E_on/E_off, I_D | [[Thermal Resistance]], [[Conduction Loss]], [[Switching Loss]] |
 | Infineon AN-2021-02 V2.0, *Thermal measurement for D2PAK on PCB* | Measured case-to-ambient rise vs copper, vias, mask, heatsink | [[PCB Cooling for SMD Power Packages]] |
-| `Motor-Control/FET-Power-Exercise/fet_max_power.pdf` | Landon's write-up, every step worked | [[Package-Limited Power]] |
+| `labs/fet-power-exercise/fet_max_power.pdf` | Landon's write-up, every step worked | [[Package-Limited Power]] |
 
 Both PDFs are in the NZ Datasheets store, `Power Stage/`.

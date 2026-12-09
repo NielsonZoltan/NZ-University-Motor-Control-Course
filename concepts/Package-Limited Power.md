@@ -39,7 +39,7 @@ Rigid board (6 × UJ4SC075009B7S, 270 V bus, PCB-only cooling):
 | Same + 20 kHz switching | 5.1 kW |
 | Many vias | 6.9 kW |
 
-Full working: `Motor-Control/FET-Power-Exercise/fet_max_power.pdf`.
+Full working: `labs/fet-power-exercise/fet_max_power.pdf`.
 
 ## Check yourself
 - Explain to someone why "500 V × 100 A" isn't the board's rating, in two sentences.
