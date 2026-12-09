@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol}
+\usepackage[hidelinks]{hyperref}
+
+\title{Rigid Board Inverter: Package-Limited Maximum Real Power}
+\author{Landon Dahle}
+\date{20 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Question}
+The rigid board's operating maxima (\qty{500}{\volt}, \qty{100}{\ampere}) suggest
+$P = VI = \qty{50}{\kilo\watt}$. That product ignores heat. This note finds the
+maximum real power the board can process when it is limited by how much heat
+each FET package can get rid of.
+
+\textbf{Approach.} Power the FET \emph{handles} ($V_{DC} \cdot I$) and power it
+\emph{dissipates} ($I^2 R_{DS(on)}$ plus switching loss) are different things.
+The thermal path caps dissipation, dissipation caps current, and current caps
+throughput:
+\[
+\text{thermal path} \;\rightarrow\; P_{\text{diss,max}} \;\rightarrow\; I_{\max} \;\rightarrow\; P_{\text{board}}.
+\]
+
+\section{Inputs}
+
+\subsection{FET: onsemi UJ4SC075009B7S}
+\noindent This is a 750\,V SiC cascode FET (formerly Qorvo/UnitedSiC) in a
+D2PAK-7L (TO-263-7) package: pin~1 gate, pin~2 Kelvin source, pins~3--7
+source, tab drain. Source: datasheet UJ4SC075009B7S/D Rev.~2, April 2025.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Parameter & Value & Notes \\
+\midrule
+$V_{DS,\max}$ & \qty{750}{\volt} & \\
+$T_{J,\max}$ & \qty{175}{\degreeCelsius} & \qty{150}{\degreeCelsius} used as a margin case \\
+$P_{tot}$ & \qty{375}{\watt} & at $T_C = \qty{25}{\degreeCelsius}$ \\
+$R_{\theta JC}$ & \num{0.31} typ / \textbf{\num{0.40}} max \unit{\degreeCelsius\per\watt} & max used \\
+$R_{DS(on)}$ at \qty{25}{\degreeCelsius} & \num{9} typ / \num{11.5} max \unit{\milli\ohm} & $V_{GS}=\qty{12}{\volt}$, $I_D=\qty{70}{\ampere}$ \\
+$R_{DS(on)}$ at \qty{125}{\degreeCelsius} & \qty{14.8}{\milli\ohm} typ & \\
+$R_{DS(on)}$ at \qty{175}{\degreeCelsius} & \qty{19.4}{\milli\ohm} typ & \\
+$I_D$ (bond-wire limit) & \qty{106}{\ampere} / \qty{86}{\ampere} & $T_C<\qty{61}{\degreeCelsius}$ / $T_C=\qty{100}{\degreeCelsius}$ \\
+$E_{on}$ / $E_{off}$ / $E_{tot}$ & \num{245} / \num{211} / \qty{456}{\micro\joule} & \qty{400}{\volt}, \qty{70}{\ampere}, $T_J=\qty{150}{\degreeCelsius}$, incl.\ snubber \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent As a check, the datasheet's $P_{tot}$ is just the thermal equation with the
+case held at \qty{25}{\degreeCelsius}:
+$(175-25)/0.40 = \qty{375}{\watt}$. A real board can't hold the case at that
+temperature.
+
+\subsection{Board}
+\begin{center}
+\begin{tabular}{lp{0.36\linewidth}p{0.30\linewidth}}
+\toprule
+Parameter & Value & Status \\
+\midrule
+DC bus $V_{DC}$ & \qty{270}{\volt} & given \\
+Topology & 3-phase inverter, 6 FETs (3 half-bridges) & confirm low-side tabs are 3 separate nets \\
+Cooling & PCB copper only, 10-layer board & given \\
+Thermal pad & solder mask on; few vias assumed & verify against PCB file \\
+Ambient $T_A$ & \qty{25}{\degreeCelsius} & assumed \\
+Switching frequency $f_{sw}$ & unknown & \qty{20}{\kilo\hertz} used as an example \\
+Power factor & 1 & best case \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Case-to-ambient thermal resistance (Infineon AN-2021-02)}
+Infineon application note AN-2021-02 (V2.0, 2021-05-03) measured the case
+temperature rise $\Delta T_{CA} = T_C - T_A$ of a TO-263 package on PCB copper at
+a known power. It assumes $V_f = \qty{2.5}{\volt}$, so $P = 2.5\,I$:
+\[
+R_{\theta CA} = \frac{\Delta T_{CA}}{P}.
+\]
+Using Table~14 (4-layer, 1\,oz, \qty{0.4}{\milli\meter} vias, \qty{0.5}{\ampere}, so $P=\qty{1.25}{\watt}$):
+\begin{align*}
+\text{few vias } (8\times4,\ \qty{67}{\milli\meter\squared})&: & R_{\theta CA} &= 62.73/1.25 = \qty{50.2}{\degreeCelsius\per\watt} \quad\text{(baseline)}\\
+\text{many vias } (16\times8,\ \qty{310}{\milli\meter\squared})&: & R_{\theta CA} &= 43.65/1.25 = \qty{34.9}{\degreeCelsius\per\watt} \quad\text{(improved)}
+\end{align*}
+The 10-layer stack isn't credited. With few vias, heat can't reach the inner
+layers. The note finds that layer count matters little once the via pattern and
+copper area are fixed. The test part (1700\,V CoolSiC) differs from ours, but
+$R_{\theta CA}$ depends on the package and the board, not on the die.
+
+\section{Method}
+
+\paragraph{1. Thermal limit per FET.} The thermal resistances are in series,
+from junction to case to ambient:
+\[
+P_{\max} = \frac{T_{J,\max} - T_A}{R_{\theta JC} + R_{\theta CA}}.
+\]
+
+\paragraph{2. Hot on-resistance.} Use $R_{DS(on)}$ at the operating junction
+temperature, interpolating linearly between datasheet points:
+\[
+R(T) = R_1 + (R_2 - R_1)\,\frac{T - T_1}{T_2 - T_1},
+\qquad R(\qty{150}{\degreeCelsius}) = 14.8 + 4.6\cdot\tfrac{25}{50} = \qty{17.1}{\milli\ohm}.
+\]
+
+\paragraph{3. Conduction-limited current.} Assuming conduction loss only (an
+upper bound):
+\[
+I_{\text{FET,rms}} = \sqrt{\frac{P_{\max}}{R_{DS(on)}(T_J)}}.
+\]
+In a half-bridge, the two FETs in a leg conduct alternately and never at the
+same time, so each carries about half of the phase current's $I^2$:
+\[
+I_{\text{ph,rms}} \approx \sqrt{2}\, I_{\text{FET,rms}}.
+\]
+
+\paragraph{4. Board real power.} With space-vector PWM, the maximum
+line-to-line voltage is $V_{LL,\text{rms}} = V_{DC}/\sqrt{2} = \qty{190.9}{\volt}$:
+\[
+P_{\text{board}} = \sqrt{3}\, V_{LL,\text{rms}}\, I_{\text{ph,rms}} \cos\varphi
+= \sqrt{\tfrac{3}{2}}\, V_{DC}\, I_{\text{ph,rms}} \cos\varphi
+= \qty{330.7}{\volt} \times I_{\text{ph,rms}} \quad (\cos\varphi = 1).
+\]
+
+\paragraph{5. Switching loss (refinement).} Scale the datasheet energy linearly
+to the actual voltage and current, and average the sinusoidal current over a
+half-cycle ($I_{pk}/\pi$):
+\[
+P_{sw} \approx f_{sw}\, E_{tot}\,\frac{V_{DC}}{\qty{400}{\volt}}\,\frac{I_{pk}}{\qty{70}{\ampere}}\,\frac{1}{\pi},
+\qquad P_{\text{cond}} = P_{\max} - P_{sw}.
+\]
+$P_{sw}$ depends on the current, so iterate until the current stops changing.
+
+\section{Calculations, step by step}\label{sec:steps}
+Values are carried at full precision and rounded only for display, so the last
+digit can differ by one from hand rounding.
+
+\subsection{Step 0: Derived inputs}
+
+\paragraph{0a. Case-to-ambient resistance from the Infineon data.} Power in
+their test is $P = V_f \cdot I = \qty{2.5}{\volt} \times \qty{0.5}{\ampere} = \qty{1.25}{\watt}$.
+\begin{align*}
+R_{\theta CA,\text{few}} &= \frac{\Delta T}{P} = \frac{\qty{62.73}{\degreeCelsius}}{\qty{1.25}{\watt}} = \qty{50.18}{\degreeCelsius\per\watt}
+&
+R_{\theta CA,\text{many}} &= \frac{\qty{43.65}{\degreeCelsius}}{\qty{1.25}{\watt}} = \qty{34.92}{\degreeCelsius\per\watt}
+\end{align*}
+
+\paragraph{0b. Total junction-to-ambient resistance.} The resistances are in
+series, so they add:
+\begin{align*}
+R_{\theta JA,\text{few}} &= 0.40 + 50.18 = \qty{50.58}{\degreeCelsius\per\watt}
+&
+R_{\theta JA,\text{many}} &= 0.40 + 34.92 = \qty{35.32}{\degreeCelsius\per\watt}
+\end{align*}
+The package's own share is $0.40/50.58 = 0.8\,\%$ of the total, so the board sets the limit.
+
+\paragraph{0c. $R_{DS(on)}$ at \qty{150}{\degreeCelsius}.} Interpolate between
+the \qty{125}{\degreeCelsius} and \qty{175}{\degreeCelsius} points:
+\begin{align*}
+\text{slope} &= \frac{19.4 - 14.8}{175 - 125} = \frac{4.6}{50} = \qty{0.092}{\milli\ohm\per\degreeCelsius}\\
+R(150) &= 14.8 + 0.092 \times (150 - 125) = 14.8 + 2.3 = \qty{17.1}{\milli\ohm}
+\end{align*}
+For comparison, the 25 to \qty{125}{\degreeCelsius} slope is
+$(14.8-9)/100 = \qty{0.058}{\milli\ohm\per\degreeCelsius}$. The curve gets
+steeper as the part heats, so it isn't a straight line. Interpolate only between
+neighbouring points.
+
+\paragraph{0d. Worst-case $R_{DS(on)}$ at \qty{175}{\degreeCelsius}.} The
+datasheet gives max only at \qty{25}{\degreeCelsius} (\qty{11.5}{} vs
+\qty{9}{\milli\ohm} typ). Assume the same max/typ ratio holds when hot:
+\[
+\frac{11.5}{9} = 1.278, \qquad R_{\max}(175) = 19.4 \times 1.278 = \qty{24.79}{\milli\ohm}.
+\]
+
+\paragraph{0e. The board power constant.} With space-vector PWM, the peak
+line-to-line voltage can reach the full bus, $V_{DC}$. The rms value of a
+sine wave is its peak divided by $\sqrt{2}$:
+\[
+V_{LL,\text{rms}} = \frac{V_{DC}}{\sqrt{2}} = \frac{270}{1.4142} = \qty{190.92}{\volt}.
+\]
+Three-phase real power at unity power factor:
+\[
+P_{\text{board}} = \sqrt{3}\, V_{LL,\text{rms}}\, I_{\text{ph,rms}} = 1.7321 \times 190.92 \times I_{\text{ph,rms}} = \qty{330.68}{\volt} \times I_{\text{ph,rms}}.
+\]
+
+\paragraph{0f. Why $I_{\text{ph}} = \sqrt{2}\, I_{\text{FET}}$.} Heat follows
+$I^2$. In each leg the phase current flows through either the high-side or the
+low-side FET, never both, and on average each carries it about half the time:
+\[
+I_{\text{FET,rms}}^2 \approx \tfrac{1}{2} I_{\text{ph,rms}}^2
+\quad\Longrightarrow\quad
+I_{\text{ph,rms}} = \sqrt{2}\, I_{\text{FET,rms}}.
+\]
+The peak of the sinusoidal phase current is $I_{pk} = \sqrt{2}\, I_{\text{ph,rms}}$.
+
+\subsection{Case A: baseline ($T_J = \qty{175}{\degreeCelsius}$, few vias, typical $R_{DS(on)}$)}
+\begin{align*}
+\textbf{1. } \Delta T &= T_{J,\max} - T_A = 175 - 25 = \qty{150}{\degreeCelsius}\\
+\textbf{2. } P_{\max} &= \frac{\Delta T}{R_{\theta JA}} = \frac{\qty{150}{\degreeCelsius}}{\qty{50.58}{\degreeCelsius\per\watt}} = \qty{2.966}{\watt}
+  && \text{(units: } \unit{\degreeCelsius} \div \unit{\degreeCelsius\per\watt} = \unit{\watt}\text{)}\\
+\textbf{3. } I_{\text{FET,rms}}^2 &= \frac{P_{\max}}{R_{DS(on)}} = \frac{\qty{2.966}{\watt}}{\qty{0.0194}{\ohm}} = \qty{152.87}{\ampere\squared}
+  && \text{(}P = I^2R \Rightarrow I^2 = P/R\text{)}\\
+\textbf{4. } I_{\text{FET,rms}} &= \sqrt{152.87} = \qty{12.36}{\ampere}\\
+\textbf{5. } I_{\text{ph,rms}} &= \sqrt{2} \times 12.36 = \qty{17.49}{\ampere}\\
+\textbf{6. } I_{pk} &= \sqrt{2} \times 17.49 = \qty{24.73}{\ampere}
+  && \text{(check: } \ll \qty{86}{\ampere}\text{ bond-wire limit)}\\
+\textbf{7. } P_{\text{board}} &= 330.68 \times 17.49 = \qty{5782}{\watt} \approx \qty{5.8}{\kilo\watt}\\
+\textbf{8. } P_{\text{loss}} &= 6 \times 2.966 = \qty{17.79}{\watt}\\
+\textbf{9. } \eta &= \frac{5782}{5782 + 17.79} = 99.69\,\%
+\end{align*}
+
+\subsection{Case B: margin ($T_J = \qty{150}{\degreeCelsius}$)}
+Same steps. $\Delta T$ is smaller, but $R_{DS(on)}$ is also lower (step 0c).
+\begin{align*}
+\Delta T &= 150 - 25 = \qty{125}{\degreeCelsius}
+& P_{\max} &= 125 / 50.58 = \qty{2.471}{\watt}\\
+I_{\text{FET,rms}}^2 &= 2.471 / 0.0171 = \qty{144.52}{\ampere\squared}
+& I_{\text{FET,rms}} &= \qty{12.02}{\ampere}\\
+I_{\text{ph,rms}} &= \sqrt{2}\times 12.02 = \qty{17.00}{\ampere}
+& P_{\text{board}} &= 330.68 \times 17.00 = \qty{5622}{\watt}
+\end{align*}
+Lowering the limit by \qty{25}{\degreeCelsius} costs only about 3\,\% of power,
+because the cooler part also has lower resistance.
+
+\subsection{Case C: many vias ($R_{\theta CA} = \qty{34.92}{\degreeCelsius\per\watt}$)}
+\begin{align*}
+P_{\max} &= 150 / 35.32 = \qty{4.247}{\watt}
+& I_{\text{FET,rms}}^2 &= 4.247 / 0.0194 = \qty{218.91}{\ampere\squared}\\
+I_{\text{FET,rms}} &= \qty{14.80}{\ampere}
+& I_{\text{ph,rms}} &= \sqrt{2}\times 14.80 = \qty{20.92}{\ampere}\\
+P_{\text{board}} &= 330.68 \times 20.92 = \qty{6919}{\watt}
+& P_{\text{loss}} &= 6 \times 4.247 = \qty{25.48}{\watt}
+\end{align*}
+Power scales with $\sqrt{P_{\max}}$: $\sqrt{4.247/2.966} = 1.197$, so 43\,\%
+more allowed heat gives only 20\,\% more board power.
+
+\subsection{Case D: case A with worst-case $R_{DS(on)}$ (\qty{24.79}{\milli\ohm})}
+\begin{align*}
+I_{\text{FET,rms}}^2 &= 2.966 / 0.02479 = \qty{119.63}{\ampere\squared}
+& I_{\text{FET,rms}} &= \qty{10.94}{\ampere}\\
+I_{\text{ph,rms}} &= \sqrt{2}\times 10.94 = \qty{15.47}{\ampere}
+& P_{\text{board}} &= 330.68 \times 15.47 = \qty{5115}{\watt}
+\end{align*}
+
+\subsection{Cases A and C with switching loss at \qty{20}{\kilo\hertz}}
+First collapse the switching-loss formula into one constant (watts per amp of
+peak current):
+\[
+k_{sw} = \frac{f_{sw}\, E_{tot}\, (V_{DC}/400)}{70\,\pi}
+= \frac{20\,000 \times 456\times10^{-6} \times 0.675}{70 \times 3.1416}
+= \frac{6.156}{219.91} = \qty{0.02799}{\watt\per\ampere},
+\]
+so that $P_{sw} = k_{sw}\, I_{pk}$.
+Now iterate. Start from the conduction-only current, compute $P_{sw}$, take it
+out of the heat budget, and recompute the current:
+\[
+P_{\text{cond}} = P_{\max} - k_{sw} I_{pk}, \quad
+I_{\text{FET,rms}} = \sqrt{P_{\text{cond}}/R_{DS(on)}}, \quad
+I_{\text{ph,rms}} = \sqrt{2}\, I_{\text{FET,rms}}, \quad
+I_{pk} = \sqrt{2}\, I_{\text{ph,rms}}.
+\]
+
+\begin{center}
+\small
+\begin{tabular}{c cccccc}
+\toprule
+\multicolumn{7}{l}{\textbf{Case A} ($P_{\max} = \qty{2.966}{\watt}$, $R_{DS(on)} = \qty{19.4}{\milli\ohm}$)}\\
+Iter. & $I_{pk}$ in (A) & $P_{sw}$ (W) & $P_{\text{cond}}$ (W) & $I_{\text{FET,rms}}$ (A) & $I_{\text{ph,rms}}$ (A) & $P_{\text{board}}$ (W) \\
+\midrule
+1 & 24.73 & 0.692 & 2.273 & 10.83 & 15.31 & 5062 \\
+2 & 21.65 & 0.606 & 2.360 & 11.03 & 15.60 & 5157 \\
+3 & 22.06 & 0.617 & 2.348 & 11.00 & 15.56 & 5145 \\
+4 & 22.00 & 0.616 & 2.350 & 11.01 & 15.56 & 5147 \\
+\midrule
+\multicolumn{7}{l}{\textbf{Case C} ($P_{\max} = \qty{4.247}{\watt}$, $R_{DS(on)} = \qty{19.4}{\milli\ohm}$)}\\
+Iter. & $I_{pk}$ in (A) & $P_{sw}$ (W) & $P_{\text{cond}}$ (W) & $I_{\text{FET,rms}}$ (A) & $I_{\text{ph,rms}}$ (A) & $P_{\text{board}}$ (W) \\
+\midrule
+1 & 29.59 & 0.828 & 3.419 & 13.28 & 18.77 & 6208 \\
+2 & 26.55 & 0.743 & 3.504 & 13.44 & 19.01 & 6285 \\
+3 & 26.88 & 0.752 & 3.495 & 13.42 & 18.98 & 6276 \\
+4 & 26.84 & 0.751 & 3.496 & 13.42 & 18.98 & 6277 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Iteration 1 of each case starts from the conduction-only $I_{pk}$
+(\qty{24.73}{\ampere} and \qty{29.59}{\ampere}). The answer settles within
+three or four rounds: about \qty{5.15}{\kilo\watt} for case A and
+\qty{6.28}{\kilo\watt} for case C. At \qty{20}{\kilo\hertz}, switching takes
+about \qty{0.62}{\watt} of the \qty{2.97}{\watt} budget (21\,\%) in case A.
+
+\section{Results}
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Case & $P_{\max}$/FET & $I_{\text{FET,rms}}$ & $I_{\text{ph,rms}}$ & $P_{\text{board}}$ & FET losses (6) \\
+\midrule
+A: $T_J$ 175, $R_{\theta CA}$ 50.2, typ $R_{DS}$ & \qty{2.97}{\watt} & \qty{12.4}{\ampere} & \qty{17.5}{\ampere} & \textbf{\qty{5.8}{\kilo\watt}} & \qty{17.8}{\watt} \\
+B: $T_J$ 150 (margin) & \qty{2.47}{\watt} & \qty{12.0}{\ampere} & \qty{17.0}{\ampere} & \qty{5.6}{\kilo\watt} & \qty{14.8}{\watt} \\
+C: $R_{\theta CA}$ 34.9 (many vias) & \qty{4.25}{\watt} & \qty{14.8}{\ampere} & \qty{20.9}{\ampere} & \qty{6.9}{\kilo\watt} & \qty{25.5}{\watt} \\
+A with max $R_{DS(on)}$ (\qty{24.8}{\milli\ohm}) & \qty{2.97}{\watt} & \qty{10.9}{\ampere} & \qty{15.5}{\ampere} & \qty{5.1}{\kilo\watt} & \qty{17.8}{\watt} \\
+A + $P_{sw}$ at \qty{20}{\kilo\hertz} ($P_{sw}=\qty{0.62}{\watt}$) & \qty{2.97}{\watt} & \qty{11.0}{\ampere} & \qty{15.6}{\ampere} & \qty{5.1}{\kilo\watt} & \qty{17.8}{\watt} \\
+C + $P_{sw}$ at \qty{20}{\kilo\hertz} ($P_{sw}=\qty{0.75}{\watt}$) & \qty{4.25}{\watt} & \qty{13.4}{\ampere} & \qty{19.0}{\ampere} & \qty{6.3}{\kilo\watt} & \qty{25.5}{\watt} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Every number in this table is worked step by step in
+Section~\ref{sec:steps}.
+
+\paragraph{Checks.}
+\begin{itemize}
+\item The bond-wire limit isn't reached. $I_{pk}\approx\qty{25}{\ampere}$ is well
+  below \qtyrange{86}{106}{\ampere}, so the thermal limit sets the rating by a
+  wide margin.
+\item Efficiency is about 99.7\,\%. Losses are small in absolute terms. The
+  limit is that the package-on-PCB path can only remove about \qty{3}{\watt}
+  per FET.
+\end{itemize}
+
+\section{Conclusion}
+With PCB-only cooling, solder mask on and few thermal vias, the rigid board is
+package-limited to about \textbf{\qtyrange{5}{6}{\kilo\watt}} of real power at
+\qty{270}{\volt}. That is about a tenth of the naive \qty{50}{\kilo\watt}
+figure. Nearly all of the reduction comes from $R_{\theta CA}$ (about
+\qty{50}{\degreeCelsius\per\watt}, PCB to air) compared with $R_{\theta JC}$
+(\qty{0.40}{\degreeCelsius\per\watt} inside the package). Ways to raise the
+limit:
+\begin{itemize}
+\item Improve the PCB heat path: more \qty{0.4}{\milli\meter} vias, a larger
+  drain pour, and solder mask removed over it (about \qty{-4}{\degreeCelsius\per\watt}
+  per AN-2021-02). This gives about \qty{6.9}{\kilo\watt}.
+\item Fit a heatsink to the tab or a dedicated pad. A real heatsink attached to
+  the tab or pad is where the big improvement would come from; the clip-on
+  heatsinks Infineon tested gave only about \qty{10}{\degreeCelsius}.
+\item Parallel FETs: each FET carries $I/n$, so its loss drops by $n^2$.
+\end{itemize}
+
+\section{Open items}
+\begin{enumerate}
+\item Confirm the actual $f_{sw}$ and the motor's pole-pair count
+  ($f_{\text{elec}} = \text{rpm}/60 \times p$).
+\item Confirm the topology in the PCB file: the three low-side tabs should be
+  separate phase nets.
+\item Measure the drain pour area, via count and via diameter, and the solder
+  mask over the pour. Recompute $R_{\theta CA}$ from those.
+\item Use the motor's real power factor (typically 0.85--0.95), which scales
+  $P_{\text{board}}$ down directly.
+\end{enumerate}
+
+\section*{References}
+\begin{enumerate}
+\item onsemi, \emph{UJ4SC075009B7S: 750\,V, 9\,m$\Omega$ SiC FET}, datasheet
+  UJ4SC075009B7S/D Rev.~2, April 2025. NZ Datasheets store:
+  \texttt{Power Stage/UJ4SC075009B7S - onsemi - Datasheet UJ4SC075009B7S-D Rev 2.pdf}.
+\item Infineon, \emph{Thermal measurement for D2PAK on PCB}, application note
+  AN-2021-02 V2.0, 2021-05-03. NZ Datasheets store:
+  \texttt{Power Stage/D2PAK on PCB thermal - Infineon - App Note AN-2021-02 V2.0.pdf}.
+\end{enumerate}
+
+\end{document}

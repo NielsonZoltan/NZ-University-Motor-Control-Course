@@ -16,3 +16,9 @@ For lab 6, follow TI's Universal Lab build levels (SPRUJ26A §3.5): offsets and 
 loop, speed loop; run [[Motor Identification]] first. Reading order in [[Sources and Reading]].
 
 Use [PWM Current Sampling](https://claude.ai/artifact/6vP9bjD2PcWkJ5Mz3Lei82) before lab 3.
+
+## Worked exercises
+
+| Exercise | What it is | Concepts |
+|---|---|---|
+| [FET power exercise](fet-power-exercise/README.md) | Rigid-board FET max real power from package dissipation (Landon, 2026-11-20) | [[Package-Limited Power]], [[Thermal Resistance]] |
