@@ -3,7 +3,7 @@
 ## What this is
 - Open course in BLDC motor control (follows the Embedded C course): Obsidian vault (concept notes, labs, flashcards); part of NZ University. Details: README.md.
 - Owner who approves changes: <!-- TODO -->
-- CUI: <!-- TODO owner: none, or what must not leave the repo --> Public repo (MIT code, CC BY 4.0 notes).
+- CUI: none. Public repo (MIT code, CC BY 4.0 notes).
 
 ## Where things are
 - `labs/`: hands-on labs (see labs/README.md). Entry note: `Motor Control - Map.md`.
