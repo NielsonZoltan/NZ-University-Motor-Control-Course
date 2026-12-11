@@ -6,18 +6,21 @@
 - CUI: none. Public repo (MIT code, CC BY 4.0 notes).
 
 ## Where things are
-- `labs/`: hands-on labs (see labs/README.md). Entry note: `Motor Control - Map.md`.
+- `labs/`: outline in labs/README.md; each lab gets `lab_NN_<name>/` with a README and `examples/`. Worked exercises get their own folder (e.g. `fet-power-exercise/`). Entry note: `Motor Control - Map.md`.
 - `concepts/`: one note per idea, from `_templates/Concept.md`. `flashcards/*.toml`: Anki cards (see flashcards/README.md).
+- `Sources and Reading.md`, `Interactive Pages.md`: add a row when citing a new source or page.
 - `course.toml`: course name and Anki root deck, read by the shared tools.
 - `tools/nzu`: submodule NZ-University-Tools (Anki sync, vault check, note template), shared by all NZ University courses. Fix shared tools there, never in the copy here.
 
 ## How to build, run and check
 - After cloning: `git submodule update --init`.
-- Check after every change: `python tools/nzu/vault_check.py` (missing notes, unreachable notes, template gaps).
+- Check after every change: `python tools/nzu/vault_check.py` (missing notes, unreachable notes, template gaps; report only, never fails).
 - Flashcards: `python tools/nzu/anki/sync_anki.py --dry-run` before any real sync.
+- LaTeX write-ups: `latexmk -pdf` in the exercise folder; commit the PDF with the `.tex`.
 
 ## Rules
 - Commit before every editing batch.
+- Public repo: no internal design data, prices or customer names; cite internal docs by title/ID only.
 - Concept notes keep the template sections; cite sources by document number and section.
 - `status:` is `stub`, `seed` (written, not reviewed) or `solid` (reviewed by a person). Never set `solid` yourself.
 - Never remove a card's `guid` once stamped; never change `deck_root` before cards are stamped.
