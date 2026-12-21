@@ -11,17 +11,19 @@ back = "The fault signal clears itself once the drivers turn off; without a latc
 
 [[card]]
 guid = "eC~AM#QJv<"  # permanent Anki ID: don't edit or copy
-priority = 1
+priority = 3
 front = "MONK carrier: how does firmware re-arm an inverter after a fault?"
 back = "Set DRV_DIS (rising edge clocks Q = 1), then clear DRV_DIS (ENA = Q AND NOT DRV_DIS goes high)."
 extra = "Fails safe: if the fault is still present, /CLR is held low and Q stays 0. CR-04 = MN-19."
 
 [[card]]
+priority = 3
 guid = "x:,1(;>P=U"  # permanent Anki ID: don't edit or copy
 front = "MONK carrier fault latch: what clears it?"
 back = "The fault line (PS_nFAULT / PS2_nFAULT) or the module reset nXRS, via the flip-flop's /CLR."
 
 [[card]]
+priority = 3
 guid = "f_[aa-0z:r"  # permanent Anki ID: don't edit or copy
 front = "Does the NCV51563 ENA pin latch?"
 back = "No: outputs resume when ENA returns high. The carrier adds the latch."

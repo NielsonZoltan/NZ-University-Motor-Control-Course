@@ -34,6 +34,6 @@ back = '\(V_{LL} = \sqrt3\, V_{\text{phase}}\)'
 
 [[card]]
 guid = "csv!W&d@^q"  # permanent Anki ID: don't edit or copy
-priority = 2
-front = "Board power shortcut from the DC bus voltage"
+priority = 3
+front = "Maximum board power from the DC bus voltage (SVPWM at full modulation)"
 back = '\(P = \sqrt{3/2}\; V_{DC}\, I_{\text{ph,rms}} \cos\varphi \approx 1.22\, V_{DC}\, I \cos\varphi\)'

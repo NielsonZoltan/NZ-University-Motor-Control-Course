@@ -17,8 +17,9 @@ extra = "Use the hot row of the table (e.g. 150 °C)."
 [[card]]
 guid = "j3tH:2b&y^"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Average switched current in a sine-wave inverter (for switching loss)"
+front = "Sine-wave inverter: average switched current per FET (for switching loss)"
 back = '\(I_{pk}/\pi\)'
+extra = "Averaged over a full electrical cycle: each FET hard-switches during only one half of the sine."
 
 [[card]]
 guid = "mYfn22q-xf"  # permanent Anki ID: don't edit or copy
