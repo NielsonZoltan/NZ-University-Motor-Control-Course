@@ -23,6 +23,7 @@ front = "MONK carrier fault latch: what clears it?"
 back = "The fault line (PS_nFAULT / PS2_nFAULT) or the module reset nXRS, via the flip-flop's /CLR."
 
 [[card]]
+priority = 3
 guid = "f_[aa-0z:r"  # permanent Anki ID: don't edit or copy
 front = "Does the NCV51563 ENA pin latch?"
 back = "No: outputs resume when ENA returns high. The carrier adds the latch."

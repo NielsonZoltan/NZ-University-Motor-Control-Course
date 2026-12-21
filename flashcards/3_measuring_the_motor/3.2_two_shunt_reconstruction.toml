@@ -22,7 +22,7 @@ extra = "t_min = ringing + amplifier settling + ADC sample (+ sigma-delta filter
 
 [[card]]
 guid = "N^~>@fW4};"  # permanent Anki ID: don't edit or copy
-priority = 2
+priority = 3
 front = "Clarke with only i_a and i_b measured (amplitude-invariant)"
 back = '\(i_\alpha = i_a,\quad i_\beta = (i_a + 2 i_b)/\sqrt3\)'
 
