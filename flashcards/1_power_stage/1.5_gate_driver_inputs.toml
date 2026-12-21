@@ -23,6 +23,7 @@ front = "Does FOC need 6-wire gate drive?"
 back = "No. FOC with SVM switches all three legs complementary all the time, so 3-wire is enough."
 
 [[card]]
+priority = 3
 guid = "dQC2)s*xg+"  # permanent Anki ID: don't edit or copy
 front = "NCV51563 ANB pin: low vs high?"
 back = '''
@@ -32,7 +33,7 @@ extra = "ANB has a ~3.3 ms filter: a static strap. NCV51563/D Rev 1 p. 22. Carri
 
 [[card]]
 guid = "ziKcz9`ogk"  # permanent Anki ID: don't edit or copy
-priority = 1
+priority = 3
 front = "NCV51563 dead-time resistor formula"
 back = '\(t_{DT}\,(\text{ns}) = 10 \times R_{DT}\,(\text{k}\Omega)\)'
 extra = "It sets a hardware minimum: a longer gap from the MCU passes unchanged. NCV51563/D Rev 1 p. 20, 25."

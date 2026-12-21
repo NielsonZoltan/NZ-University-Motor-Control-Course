@@ -16,6 +16,7 @@ back = "About half the supply (≈ 1.65 V at 3.3 V): an undefined level, so an u
 extra = "Real case: N6 module on an F28-built carrier, BOOT0 (MN-21)."
 
 [[card]]
+priority = 3
 guid = "L@y@YVm!_z"  # permanent Anki ID: don't edit or copy
 front = "MONK carrier MOD_ID strap: what does it select?"
 back = '''
