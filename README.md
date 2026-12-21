@@ -32,6 +32,11 @@ scaffold, note template) are a git submodule at `tools/nzu`. After a plain clone
    so GitHub and any editor can read it too.
 3. Optional: load the flashcards into Anki (see [flashcards/README.md](flashcards/README.md)).
 
+## Learn with the AI teacher
+Open the course in [Claude Code](https://claude.com/claude-code) and ask it to teach or test you. It starts with the
+tests, so you skip what you can already do. Your progress goes in [`my-notes/`](my-notes/), never in the
+course files, so pulling course updates doesn't conflict.
+
 ## Writing notes
 - New concept: use the template in `_templates/Concept.md` (Obsidian: *Insert template*); it lands in `concepts/`.
 - Sections: The idea, Why it matters, In our designs, Check yourself, My notes, Sources.

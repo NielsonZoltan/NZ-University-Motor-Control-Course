@@ -11,6 +11,7 @@
 - `Sources and Reading.md`, `Interactive Pages.md`: add a row when citing a new source or page.
 - `course.toml`: course name and Anki root deck, read by the shared tools.
 - `tools/nzu`: submodule NZ-University-Tools (Anki sync, vault check, note template), shared by all NZ University courses. Fix shared tools there, never in the copy here.
+- `.claude/skills/nzu-teacher/`: the AI teacher, a copy of `templates/teacher/SKILL.md` in NZ-University-Tools (change it there). If the user is learning rather than editing the course, use it. `my-notes/` is the learner's own: don't commit personal progress to this repo.
 
 ## How to build, run and check
 - After cloning: `git submodule update --init`.
