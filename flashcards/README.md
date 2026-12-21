@@ -6,8 +6,8 @@ concept notes (`concepts/`); each deck's `description` names its note.
 ## Syncing (close Anki first)
 
 ```sh
-python tools/nzu/anki/sync_anki.py --dry-run
-python tools/nzu/anki/sync_anki.py
+python tools/nzu/anki/sync_anki.py --suspend-reference --dry-run
+python tools/nzu/anki/sync_anki.py --suspend-reference
 ```
 
 Cards go under the **NZ Motor Control** deck (set in [`course.toml`](../course.toml)). The sync only touches cards
