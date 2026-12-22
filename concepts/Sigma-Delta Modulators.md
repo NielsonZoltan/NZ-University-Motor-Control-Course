@@ -25,14 +25,13 @@ Isolated, low-noise current measurement without an isolated analog amplifier and
 gives a hardware overcurrent detector for free ([[Hardware Overcurrent Trip]]).
 
 ## In our designs
-- **F28386D board:** AMC0106M05 (±50 mV input, 5–21 MHz external clock, min 21.5 ns high/low) on each phase's
-  [[Inline Shunt Current Sensing|inline shunt]], plus one on a Vbus divider → SDFM1 on GPIO16–23. Clock from EPWM7A
-  (GPIO12) → LMK1C1106 buffer on the power board → modulators, return on SD1_C1 (GPIO17).
-- Clock choice: 200 MHz EPWMCLK ÷ 10 = 20 MHz at a clean 50 % duty. If EPWMCLK is limited to 100 MHz (TRM vs datasheet
-  conflict, open), use ÷ 6 = 16.67 MHz: ÷ 5 would give a 20 ns high time and break the 21.5 ns minimum.
+- **Example, TI AMC0106M05 into a C2000 SDFM:** ±50 mV input, 5–21 MHz external clock, min 21.5 ns high/low. Buffer the clock
+  on the power board, and bring it back to the MCU alongside the data so both see the same delay.
+- Clock choice: divide so the duty is a clean 50 %. From 200 MHz, ÷ 10 = 20 MHz. From 100 MHz, ÷ 6 = 16.67 MHz: ÷ 5 would give a
+  20 ns high time and break the 21.5 ns minimum.
 - SD pins: asynchronous GPIO qualification, and synchronize in the SDFM. Don't let DOUT drive MCU pins before the MCU is
   powered.
-- The LMK1C1106's enable pin defaults to outputs **off** if it floats: tie it high.
+- Check a clock buffer's enable pin: the LMK1C1106's outputs are **off** if it floats, so tie it high.
 - The STM32N6 has the equivalent MDF.
 
 ## Check yourself
@@ -44,4 +43,3 @@ gives a hardware overcurrent detector for free ([[Hardware Overcurrent Trip]]).
 
 ## Sources
 - TI AMC0106M05 datasheet (SBASAS7A); F2838x datasheet SPRSP14E §7.12.5.1 (SDFM timing); TRM SPRUII0F §3.7.3.3.
-- *TMS320F28386D Motor Control Board* design doc §6, §10B O-03/O-23 (Claude project, 2026-10-26).

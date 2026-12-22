@@ -18,8 +18,8 @@ Thousands of counts per revolution against six for [[Hall Sensors]]: precise pos
 incremental encoder doesn't know the absolute electrical angle at power-up: align once (Halls or an index), then count.
 
 ## In our designs
-- F28386D board: eQEP1 on GPIO10/11/13 (mux 5 alternates, since its usual pins are SDFM1's). Industrial encoders are
-  usually RS-422 differential: 120 Ω termination, ESD clamp, an RS-422 receiver to 3.3 V.
+- C2000: an eQEP module. Check the pin mux early, because its usual pins may be taken by another peripheral. Industrial
+  encoders are usually RS-422 differential: 120 Ω termination, ESD clamp, an RS-422 receiver to 3.3 V.
 - STM32: a timer in encoder mode (lab 4 uses TIM2).
 
 ## Check yourself
@@ -30,4 +30,4 @@ incremental encoder doesn't know the absolute electrical angle at power-up: alig
 
 
 ## Sources
-- *TMS320F28386D Motor Control Board* design doc §5 (Claude project, 2026-10-26).
+- General practice and our own design work; not checked against a source.

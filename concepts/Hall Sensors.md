@@ -23,12 +23,12 @@ revolution, one per 60°**.
    interrupt latency and jitter.
 
 ## In our designs
-- F28386D board: GPIO6–8 → Input X-BAR 7–9 → eCAP1–3, plus a GPIO read for the 3-bit state. On the control board (J2),
-  not the power board.
+- On a C2000: GPIO → Input X-BAR → eCAP, plus a GPIO read for the 3-bit state. Put the circuit on the control board, not the
+  power board.
 - Input conditioning: pull-up (sensors are usually open-collector, 5 V supplied), RC filter, ESD clamp, 5 V → 3.3 V
   level shift. Supply 5 V to the sensor through a fuse or current limit.
 - With reinforced isolation, check the motor's Hall-to-winding insulation rating, or isolate the lines.
-- STM32N6 VFBGA178 module: Halls on plain interrupts with a timestamp (see that repo).
+- With no timer free, Halls can also go on plain interrupts with a timestamp.
 
 ## Check yourself
 - At 3000 rpm mechanical with 4 pole pairs, how often does a Hall edge arrive?
@@ -38,4 +38,4 @@ revolution, one per 60°**.
 
 
 ## Sources
-- *TMS320F28386D Motor Control Board* design doc §3 (Claude project, 2026-10-26).
+- General practice and our own design work; not checked against a source.

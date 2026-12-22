@@ -13,15 +13,13 @@ back = "A pin held high or low by a resistor (or tie) that sets a chip's mode, u
 guid = "E(iPe?rsbj"  # permanent Anki ID: don't edit or copy
 front = "Two boards strap the same pin, one 10 k up, one 10 k down. Result?"
 back = "About half the supply (≈ 1.65 V at 3.3 V): an undefined level, so an undefined mode."
-extra = "Real case: N6 module on an F28-built carrier, BOOT0 (MN-21)."
+extra = "Example: a module and its carrier board both pull BOOT0."
 
 [[card]]
 priority = 3
 guid = "L@y@YVm!_z"  # permanent Anki ID: don't edit or copy
-front = "MONK carrier MOD_ID strap: what does it select?"
-back = '''
-The TSN switch's CPU port interface.
-Carrier pull-down = RMII (F28, N6 VFBGA178); N6 VFBGA264 pulls it up = RGMII.'''
+front = "How can a board tell an Ethernet chip to use RMII or RGMII before any firmware runs?"
+back = "With a strap: a pull-up or pull-down on its interface-select pin, read at reset. The datasheet says which level means which."
 
 [[card]]
 guid = "yjQm6SOK(q"  # permanent Anki ID: don't edit or copy

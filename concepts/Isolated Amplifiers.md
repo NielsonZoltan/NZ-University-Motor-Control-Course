@@ -22,11 +22,11 @@ Gives an isolated measurement that fills the ADC range with no op-amp stage, plu
 [[Hardware Overcurrent Trip]].
 
 ## In our designs
-- F28386D board: AMC0x02R on each phase shunt (the same shunt as the [[Sigma-Delta Modulators|ΔΣ modulator]], an
-  independent cross-check), AMC0x11R for the three phase voltages, Vbus and the heatsink NTC.
+- Typical uses: AMC0x02R on a phase shunt (even the same shunt as a [[Sigma-Delta Modulators|ΔΣ modulator]], as an
+  independent cross-check), and AMC0x11R for phase voltages, Vbus and a heatsink NTC.
 - **Size dividers so the maximum voltage gives ≤ 2.25 V** at the amp input. For a ~300 V maximum that's about 133:1.
-- One REF5030 feeds two buffers: one for the MCU's VREFHI pins, one sent to the power board's REFIN pins. Same
-  reference, so ratiometric tracking holds, but connector noise stays off VREFHI.
+- One voltage reference can feed two buffers: one for the MCU's reference pins, one sent to the power board's REFIN pins. Same
+  reference, so ratiometric tracking holds, but connector noise stays off the MCU's reference.
 
 ## Check yourself
 - Why is the current amp's zero at mid-scale but the voltage amp's at the bottom?
@@ -36,5 +36,4 @@ Gives an isolated measurement that fills the ADC range with no op-amp stage, plu
 
 
 ## Sources
-- TI AMC0302R / AMC0311R datasheets; *TMS320F28386D Motor Control Board* design doc §12, §10B O-10/O-11 (Claude
-  project, 2026-10-26).
+- TI AMC0302R / AMC0311R datasheets.

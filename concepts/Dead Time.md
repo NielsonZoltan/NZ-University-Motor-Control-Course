@@ -34,4 +34,4 @@ Generated in hardware by the advanced timers' dead-time generator (TIM1/TIM8 on 
 
 
 ## Sources
-- Claude walkthrough with Landon, 2026-11-17.
+- Claude walkthrough, 2026-11-17.

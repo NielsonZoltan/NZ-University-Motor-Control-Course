@@ -31,15 +31,14 @@ switches off (a floating phase, needed for six-step and back-EMF sensing). More 
 It's the last thing between firmware and the power stage, and the most common place to add hardware protection.
 
 ## In our designs
-- **F28386D board, first power stage:** TI **UCC21520** ×3, one per leg. Reinforced isolation (5.7 kVrms), 4 A source /
-  6 A sink, DT resistor, active-high DIS (pulled up on the power board, so the stage is disabled by default), VCCI
-  3–18 V so it takes 3.3 V logic directly. **No fault pin**, so overcurrent protection comes from
-  [[Hardware Overcurrent Trip|CMPSS and SDFM trips]].
+- **TI UCC21520:** reinforced isolation (5.7 kVrms), 4 A source / 6 A sink, DT resistor, active-high DIS (pull it up on the
+  power board, so the stage is disabled by default), VCCI 3–18 V so it takes 3.3 V logic directly. **No fault pin**, so
+  overcurrent protection must come from elsewhere, such as [[Hardware Overcurrent Trip|CMPSS and SDFM trips]].
 - Pick the UVLO variant to match the MOSFET gate drive (8 V UVLO for 10–12 V MOSFETs).
 - Don't name nets after the driver's VDDA/VSSA pins: they'd collide with the MCU's analog rail names.
-- **MONK carrier:** onsemi NCV51563 ×6, one per leg (CR-02). DT resistor sets a hardware minimum dead time,
-  t_DT = 10 ns × RDT (kΩ); the ANB [[Straps|strap]] picks dual or single input; ENA is not latching, so the carrier adds
-  a [[Fault Latch]] (NCV51563/D Rev 1 p. 3, 22, 25, via the carrier's datasheet facts). Full write-up still to do.
+- **onsemi NCV51563:** the DT resistor sets a hardware minimum dead time, t_DT = 10 ns × RDT (kΩ); the ANB [[Straps|strap]]
+  picks dual or single input; ENA is not latching, so add a [[Fault Latch]] (NCV51563/D Rev 1 p. 3, 22, 25). Full write-up
+  still to do.
 
 ## Check yourself
 - Why does the high-side gate need a supply that floats with the switch node?
@@ -50,4 +49,4 @@ It's the last thing between firmware and the power stage, and the most common pl
 
 
 ## Sources
-- TI UCC21520 datasheet; *TMS320F28386D Motor Control Board* design doc §4–4A (Claude project, 2026-10-26).
+- TI UCC21520 datasheet; onsemi NCV51563/D Rev 1.

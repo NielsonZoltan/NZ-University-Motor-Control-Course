@@ -51,12 +51,12 @@ overshoot when the limit lifts. Clamp the output to the voltage circle and stop 
 ## In our designs
 - Lab 6 follows TI's Universal Lab build levels: level 3 is the current loop, tuned and checked before the speed loop
   (SPRUJ26A §3.5). Run [[Motor Identification]] (SPRUJ26A §3.5.4.3) first.
-- The loop runs once per PWM period after the current samples: on the F28386D in the CPU or CLA (F28386D board doc
-  signal chain); on the STM32N6 off the TIM1 (or TIM3 on the VFBGA178's inverter 2) update.
-- Sigma-delta current sensing (MDF / SDFM, carrier 4.7) adds filter delay to the loop: count it in the delay budget
-  when you pick $\omega_c$.
-- **Electric supercharger:** high top speed means high $f_{elec}$, so the current loop needs a high bandwidth, which
-  needs a high PWM/loop rate and a short sensing delay. Those three numbers should be chosen together.
+- The loop runs once per PWM period after the current samples: on a C2000 in the CPU or CLA; on an STM32 off the PWM timer's
+  update.
+- Sigma-delta current sensing (MDF / SDFM) adds filter delay to the loop: count it in the delay budget when you pick
+  $\omega_c$.
+- **High-speed motors:** high $f_{elec}$ needs a high loop bandwidth, which needs a high PWM/loop rate and a short sensing
+  delay. Choose those three numbers together.
 
 ## Check yourself
 - Derive the closed-loop transfer function with $K_i/K_p = R/L$. Where is its pole?
@@ -69,6 +69,4 @@ overshoot when the limit lifts. Clamp the output to the voltage circle and stop 
 
 ## Sources
 - TI SPRUJ26A §3.5 (build levels; level 3 = current loop), §3.5.4.3 (motor identification).
-- *TMS320F28386D Motor Control Board* design doc (FOC on CPU1/CLA); MONK Motor Carrier Scope and Decisions 4.7
-  (sigma-delta filter delay).
 - Pole-zero cancellation tuning, bandwidth rules of thumb, anti-windup: general practice, not checked against a source.

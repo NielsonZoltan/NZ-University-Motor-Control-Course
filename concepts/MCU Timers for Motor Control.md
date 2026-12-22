@@ -31,7 +31,7 @@ Without TIM8, the second inverter can use:
 
 ## In our designs
 - STM32N6: only the VFBGA264 parts (N645/N647/N655/N657 **X0**) have TIM8: all 24 N6 parts checked in CubeMX 6.15.0,
-  2026-11-17. That's why MONK-STM32N6 uses the VFBGA264 (MN-11).
+  2026-11-17. So a design with two inverters on advanced timers needs the VFBGA264.
 - F28386D: ePWM modules instead (each ePWM = one complementary pair with dead band and trip zones).
 
 ## Check yourself
@@ -42,5 +42,4 @@ Without TIM8, the second inverter can use:
 
 ## Sources
 - RM0486 Rev 4: advanced-control timers, general-purpose timers, 57.2 (TIM15/16/17).
-- MONK-STM32N6 scope doc, Section 8 (package fit).
-- Claude walkthrough with Landon, 2026-11-17.
+- Claude walkthrough, 2026-11-17.

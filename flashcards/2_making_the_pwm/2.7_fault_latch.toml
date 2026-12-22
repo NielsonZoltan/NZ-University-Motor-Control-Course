@@ -1,5 +1,5 @@
 deck = "2 Making the PWM::2.7 Fault Latch"
-description = "Why faults latch, and the carrier's re-arm sequence. Note: [[Fault Latch]]"
+description = "Why faults latch, and a safe re-arm sequence. Note: [[Fault Latch]]"
 tags = ["protection"]
 priority = 2
 
@@ -12,21 +12,21 @@ back = "The fault signal clears itself once the drivers turn off; without a latc
 [[card]]
 guid = "eC~AM#QJv<"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "MONK carrier: how does firmware re-arm an inverter after a fault?"
+front = "External fault latch (D flip-flop, disable line on its clock): how does firmware re-arm?"
 back = "Set DRV_DIS (rising edge clocks Q = 1), then clear DRV_DIS (ENA = Q AND NOT DRV_DIS goes high)."
-extra = "Fails safe: if the fault is still present, /CLR is held low and Q stays 0. CR-04 = MN-19."
+extra = "Fails safe: if the fault is still present, /CLR is held low and Q stays 0."
 
 [[card]]
 priority = 3
 guid = "x:,1(;>P=U"  # permanent Anki ID: don't edit or copy
-front = "MONK carrier fault latch: what clears it?"
-back = "The fault line (PS_nFAULT / PS2_nFAULT) or the module reset nXRS, via the flip-flop's /CLR."
+front = "External fault latch: what clears it?"
+back = "The fault line or the MCU's reset, via the flip-flop's /CLR."
 
 [[card]]
 priority = 3
 guid = "f_[aa-0z:r"  # permanent Anki ID: don't edit or copy
 front = "Does the NCV51563 ENA pin latch?"
-back = "No: outputs resume when ENA returns high. The carrier adds the latch."
+back = "No: outputs resume when ENA returns high. You have to add the latch."
 extra = "NCV51563/D Rev 1 p. 3 note 3."
 
 [[card]]

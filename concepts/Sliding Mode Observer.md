@@ -30,8 +30,8 @@ straight through.
 - **Only works at middle and high speed:** at standstill there's no back-EMF to find.
 
 ## In our designs
-Use Y-equivalent R and L for our delta motor ([[Y and Delta Windings]], [[Motor Identification]]). Our board also has
-Hall and encoder inputs to cover the low-speed range.
+Use Y-equivalent R and L for our delta motor ([[Y and Delta Windings]], [[Motor Identification]]). Hall or encoder
+inputs cover the low-speed range.
 
 ## Check yourself
 - Why does a filtered ±k switching signal end up equal to the back-EMF?

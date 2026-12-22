@@ -47,7 +47,6 @@ course files, so pulling course updates doesn't conflict.
 - Labs 1–4: the C course's **NUCLEO-L412KB** (its TIM1 is an advanced timer with complementary outputs; check the pin-out
   in the L412 datasheet before wiring), a logic analyser or scope, breadboard parts.
 - Labs 5+: a small BLDC motor and a 3-phase gate-driver evaluation board (to be chosen).
-- Later: NZ's own [MONK Modules](concepts/MONK%20Modules.md) on a carrier.
 
 ## License
 

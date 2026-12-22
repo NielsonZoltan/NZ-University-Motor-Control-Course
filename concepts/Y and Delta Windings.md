@@ -60,7 +60,7 @@ or let [[Motor Identification]] do it. The $30^\circ$ shift is absorbed by Hall/
 - Feed terminal currents $I_A=1, I_B=I_C=-0.5$ into a Y and a delta motor. Work out each coil's current and the total
   field arrow. (Answer: Y gives length 1.5 at $0^\circ$; delta gives 0.866 at $30^\circ$.)
 - Why does line-to-line resistance ÷ 2 give the Y-equivalent R for **both** connections?
-- Ask Mik: on our stator, does "alternating" mean the coil winding direction on neighbouring teeth, or the head-to-tail
+- For your own stator: does "alternating" mean the coil winding direction on neighbouring teeth, or the head-to-tail
   delta connection? What are the slot and pole counts?
 
 ## My notes

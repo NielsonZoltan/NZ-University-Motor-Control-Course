@@ -25,7 +25,8 @@ Every timer feature for motor control exists to drive these legs safely: [[Compl
 [[Break Input and Safe State]].
 
 ## In our designs
-The common MONK carrier has two 3-phase inverters (Mik's requirements, 2026-11-16): 6 legs, 12 gate signals.
+One 3-phase inverter has 3 legs and 6 gate signals. Count them early: two inverters on one MCU need 12, and that decides which
+timers and packages fit ([[MCU Timers for Motor Control]]).
 
 ## Check yourself
 - What happens if both switches in a leg are on at once? (→ [[Shoot-Through]])
@@ -34,4 +35,4 @@ The common MONK carrier has two 3-phase inverters (Mik's requirements, 2026-11-1
 
 
 ## Sources
-- Claude walkthrough with Landon, 2026-11-17.
+- Claude walkthrough, 2026-11-17.

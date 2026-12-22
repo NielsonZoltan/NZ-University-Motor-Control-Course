@@ -29,4 +29,4 @@ bug, a debugger halt or an update mid-period can cross the edges. Hardware compl
 
 ## Sources
 - STM32N6 RM0486 Rev 4, advanced-control timers chapter.
-- Claude walkthrough with Landon, 2026-11-17.
+- Claude walkthrough, 2026-11-17.

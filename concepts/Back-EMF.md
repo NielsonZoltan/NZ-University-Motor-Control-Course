@@ -31,8 +31,8 @@ $$e_\alpha = -\omega\lambda_{pm}\sin\theta,\qquad e_\beta = \omega\lambda_{pm}\c
 - Its shape (sine vs trapezoid) tells you the [[Motor Types|motor type]].
 
 ## In our designs
-It can't be measured directly while driving (the terminal voltage mixes drive, $Ri$, $L\,di/dt$ and back-EMF). The F28
-board measures phase voltages through isolated amps ([[Isolated Amplifiers]]) for the observer and for checks.
+It can't be measured directly while driving (the terminal voltage mixes drive, $Ri$, $L\,di/dt$ and back-EMF). A
+power board can measure phase voltages through isolated amps ([[Isolated Amplifiers]]) for the observer and for checks.
 
 ## Check yourself
 - Sign-check habit: at $\theta = 120^\circ$ the magnet is aligned with coil b. Is the flux through b at its maximum with

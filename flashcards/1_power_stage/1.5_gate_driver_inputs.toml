@@ -29,7 +29,7 @@ front = "NCV51563 ANB pin: low vs high?"
 back = '''
 Low: dual input (INA → OUTA, INB → OUTB).
 High: single input, complementary outputs from INA; INB ignored.'''
-extra = "ANB has a ~3.3 ms filter: a static strap. NCV51563/D Rev 1 p. 22. Carrier default: ANB low (CR-03)."
+extra = "ANB has a ~3.3 ms filter: a static strap. NCV51563/D Rev 1 p. 22."
 
 [[card]]
 guid = "ziKcz9`ogk"  # permanent Anki ID: don't edit or copy

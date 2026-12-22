@@ -60,12 +60,11 @@ sector lookup needed. (Equivalence: general practice, not checked against a sour
   [[Two-Shunt Current Reconstruction]] and the duty cap from the [[Bootstrap Supply]].
 
 ## In our designs
-- F28386D board: the power-board sizing assumes SVPWM, line-to-line rms ≈ Vbus/√2 (F28386D board doc, power estimate
-  section). TI's Universal Lab uses SVM as the FOC output stage (SPRUJ26A §2.2).
-- All MONK modules run FOC with centre-aligned PWM, so the same min-max code serves TIM1/TIM8, the VFBGA178's
-  TIM3/TIM5/TIM2 set (MN-18b) and ePWM.
-- **Electric supercharger:** a high-speed motor needs all the bus voltage it can get at top speed; plan on full SVM
-  (2/√3) and check how close to the circle the top speed sits before choosing the bus voltage.
+- Power-stage sizing usually assumes SVPWM: line-to-line rms ≈ Vbus/√2. TI's Universal Lab uses SVM as the FOC output stage
+  (SPRUJ26A §2.2).
+- The same min-max code serves any centre-aligned PWM hardware: STM32 advanced or general-purpose timers, and C2000 ePWM.
+- **High-speed motors** need all the bus voltage they can get at top speed: plan on full SVM (2/√3) and check how close to the
+  circle the top speed sits before choosing the bus voltage.
 
 ## Check yourself
 - Which two active vectors build an arrow at 30° (sector 1)? Which pair at 100°?
@@ -79,5 +78,4 @@ sector lookup needed. (Equivalence: general practice, not checked against a sour
 
 ## Sources
 - TI SPRUJ26A §2.2 (FOC system, SVM as output stage).
-- *TMS320F28386D Motor Control Board* design doc, power estimate ("SVPWM, line-to-line RMS ≈ Vbus/√2").
 - Hexagon geometry, 2/√3 and min-max injection: derived here; general practice, not checked against a source.

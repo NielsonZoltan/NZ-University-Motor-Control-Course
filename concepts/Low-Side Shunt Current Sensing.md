@@ -21,7 +21,8 @@ When one phase's duty is very high its low-side window gets too short to sample;
 [[Two-Shunt Current Reconstruction]].
 
 ## In our designs
-Current sensing is on the carrier. The F28 also supports isolated [[Sigma-Delta Modulators]] (SDFM), the N6 its MDF.
+Current sensing sits on the power or carrier board, next to the shunts. Many motor MCUs can also read isolated
+[[Sigma-Delta Modulators]] (SDFM on C2000, MDF on the STM32N6).
 
 ## Check yourself
 - Try the [PWM Current Sampling](https://claude.ai/artifact/6vP9bjD2PcWkJ5Mz3Lei82) page: in edge-aligned mode with
@@ -32,4 +33,4 @@ Current sensing is on the carrier. The F28 also supports isolated [[Sigma-Delta 
 
 
 ## Sources
-- Claude walkthrough with Landon, 2026-11-17.
+- Claude walkthrough, 2026-11-17.
