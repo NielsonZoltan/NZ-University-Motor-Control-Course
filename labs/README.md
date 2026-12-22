@@ -21,4 +21,4 @@ Use [PWM Current Sampling](https://claude.ai/artifact/6vP9bjD2PcWkJ5Mz3Lei82) be
 
 | Exercise | What it is | Concepts |
 |---|---|---|
-| [FET power exercise](fet-power-exercise/README.md) | An inverter's maximum real power from package dissipation (Landon Dahle, 2026-11-20) | [[Package-Limited Power]], [[Thermal Resistance]] |
+| [FET power exercise](fet-power-exercise/README.md) | An inverter's maximum real power from package dissipation (Landon Dahle) | [[Package-Limited Power]], [[Thermal Resistance]] |

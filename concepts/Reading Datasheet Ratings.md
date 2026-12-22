@@ -1,1 +1,41 @@
-An older version of this file was removed from the history. See the current version on main.
+---
+tags: [concept, method]
+status: seed
+---
+# Reading Datasheet Ratings
+
+## The idea
+A datasheet number is only true under the conditions printed next to it. Most mistakes come from using a number
+outside its conditions.
+
+**Rules to memorise:**
+- **Every number has conditions.** Read the "Test Conditions" column (temperature, voltage, current, gate drive,
+  external parts) before you use a value.
+- **Typical vs max:** typical is what an average part does. Max (or min) is the guaranteed limit. **Design to the
+  guaranteed limit,** for example max R_θJC and max R_DS(on).
+- **Absolute maximum ratings are limits, not operating points.** The part survives at them but isn't meant to run there.
+  A 1200 V FET rating is a limit; the working bus might be 600 V.
+- **"T_C = 25 °C" means a perfect heatsink.** Ratings quoted at that temperature (P_tot, I_D) are best cases. Look for
+  the derated line too, such as I_D at T_C = 100 °C.
+- **Read the footnotes.** They hold things like "limited by bond wires" (I_D) and "energies include the snubber"
+  (E_on/E_off).
+- **Units get mangled when copied.** µ and Ω often vanish from text pasted out of a PDF, so 220 µJ turns into "220 J".
+- **Note the revision.** Store the PDF with its revision in the name, and cite the document number when you use a fact.
+
+## Why it matters
+The same datasheet supports both a 168 W and a 2.6 W answer. The difference is entirely which conditions you apply.
+
+## In our designs
+See [[Thermal Resistance]] (P_tot at T_C = 25 °C), [[Conduction Loss]] (hot and max R_DS(on)) and [[Switching Loss]]
+(800 V / 10 A test point).
+
+## Check yourself
+- The AIMBG120R080M1's I_D is 30.6 A. Under what condition, and what limits it?
+- Why use max R_θJC instead of typical?
+- Name two places in the AIMBG120R080M1 datasheet where a footnote changes how you'd use the number.
+
+## My notes
+
+
+## Sources
+- Infineon AIMBG120R080M1 datasheet Rev. 1.30 (2026-02-19), Tables 1, 2 and 4 with their footnotes.
