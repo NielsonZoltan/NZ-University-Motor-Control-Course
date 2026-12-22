@@ -1,11 +1,10 @@
 # Labs
 
-Planned sequence. Each lab gets its own folder (`lab_01_complementary_pwm/` …) with a README (tasks, concepts, what to
-hand in) and `examples/`, like the C course's weeks. Only the outline exists so far.
+Lab 1 includes build and measurement instructions. Labs 2–6 are planned.
 
 | Lab | Build | Concepts it exercises | Hardware |
 |---|---|---|---|
-| 1. Complementary PWM | TIM1 CH1/CH1N at 20 kHz, 30 % duty, 500 ns dead time; measure the dead time on the logic analyser; change it and re-measure | [[Complementary PWM]], [[Dead Time]] | NUCLEO-L412KB, logic analyser |
+| [1. Complementary PWM](lab_01_complementary_pwm/README.md) | Predict TIM1 settings for 20 kHz and 30% programmed duty, then measure CH1/CH1N with 500 ns and 1 µs dead time | [[Complementary PWM]], [[Dead Time]] | NUCLEO-L412KB, logic analyser |
 | 2. Break input | Wire a button to TIM1_BKIN: outputs go to the safe state instantly; re-arm with MOE from firmware only after a "clear fault" command over UART | [[Break Input and Safe State]] | NUCLEO-L412KB |
 | 3. Centre-aligned PWM + ADC trigger | Centre-aligned TIM1 triggering the ADC at the counter valley; an RC on the PWM output stands in for a shunt; compare readings with an edge-aligned trigger | [[Centre-Aligned vs Edge-Aligned PWM]], [[Low-Side Shunt Current Sensing]] | NUCLEO-L412KB, RC parts |
 | 4. Reading position | TIM2 in encoder mode (hand-turned encoder) and hall-sensor capture | [[Quadrature Encoders]], [[Hall Sensors]] | NUCLEO-L412KB, encoder |

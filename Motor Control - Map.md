@@ -39,6 +39,7 @@ Built around one worked FET exercise ([labs](labs/fet-power-exercise/README.md))
 - [[Break Input and Safe State]]
 - [[Hardware Overcurrent Trip]]: CMPSS / SDFM comparators → trip zones (C2000)
 - [[Fault Latch]]: off stays off until firmware re-arms; a flip-flop and a disable line
+- [Lab 1 – Complementary PWM](labs/lab_01_complementary_pwm/README.md) — predict and measure TIM1 duty cycle and dead time on a NUCLEO-L412KB
 
 ## 3. Measuring the motor
 - [[Low-Side Shunt Current Sensing]]

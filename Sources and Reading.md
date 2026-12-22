@@ -49,6 +49,13 @@ Series: [C2000 MCUs – motor control](https://www.ti.com/video/series/c2000-mcu
 | MathWorks, *Surface Mount PM Controller* and *PMSM Current Controller* | Current regulator gains, voltage saturation and anti-windup | [[PI Current Loop Tuning]] |
 | Imperix, *Discrete control delay identification* | Sources of current-loop delay and how to measure them | [[PI Current Loop Tuning]] |
 
+## NUCLEO-L412KB and TIM1
+
+| Source | What it gives | Notes |
+|---|---|---|
+| [ST UM1956 Rev 6, Table 15](https://www.st.com/resource/en/user_manual/dm00231744-stm32-nucleo32-boards-mb1180-stmicroelectronics.pdf#page=29) and [DS12469 Rev 9, Tables 14–15](https://www.st.com/resource/en/datasheet/stm32l412kb.pdf#page=65) | NUCLEO-L412KB header routing and STM32L412 alternate functions | [Lab 1 board guide](labs/lab_01_complementary_pwm/boards/nucleo-l412kb/README.md) |
+| [ST RM0394 Rev 5, §§26.3.15 and 26.4.20](https://www.st.com/resource/en/reference_manual/rm0394-stm32l41xxx42xxx43xxx44xxx45xxx46xxx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=756) | TIM1 complementary output timing and dead-time encoding | [Lab 1 board guide](labs/lab_01_complementary_pwm/boards/nucleo-l412kb/README.md) |
+
 ## Where these notes came from
 Compiled 2026-11-17 from the Claude project "Motor Control": *Motor Control Learning Log – Coils to FOC* and *Learning
 Notes – TI Sensorless FOC (SPRUJ26 eSMO + PLL) Transcription* (full transcription of §2.3).
