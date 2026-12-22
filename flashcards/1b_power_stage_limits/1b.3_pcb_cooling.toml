@@ -15,28 +15,28 @@ guid = "k4,[i$L3/4"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Biggest layout lever for cooling a D2PAK on a PCB"
 back = "Copper area on the drain tab."
-extra = "Above about 200 mm² (3× the pad), extra layers and copper weight barely help."
+extra = "In Infineon AN-2021-02, effects from extra layers and copper thickness were smaller above about 200 mm² of total drain copper for the tested footprint."
 
 [[card]]
 guid = "H4)A*=sJ0|"  # permanent Anki ID: don't edit or copy
 front = "Why doesn't an 8-layer board cool better if it has few thermal vias?"
-back = "Vias are the heat path to the inner layers. Without them the inner layers sit idle."
+back = "Thermal vias provide a low-resistance path into inner-layer copper. With few vias, the path through the board can limit how much the added layers help."
 
 [[card]]
 priority = 3
 guid = "BSH9c-<;7I"  # permanent Anki ID: don't edit or copy
 front = "Best thermal via diameter in Infineon's D2PAK study"
 back = "0.4 mm."
-extra = "0.3 mm has too little copper; 0.5 mm has too much air in the hole."
+extra = "This diameter gave the lowest rise in most tested layouts. AN-2021-02 §4.4 also reports exceptions."
 
 [[card]]
 priority = 3
 guid = "zA!fSbt59V"  # permanent Anki ID: don't edit or copy
-front = "Cost of solder mask over the thermal copper"
-back = "About +4 °C/W."
+front = "What effect did solder mask around the D2PAK have in Infineon's PCB test?"
+back = "About +4 °C/W in the AN-2021-02 §4.3 estimate, using a measured rise difference of 3 °C at 0.75 W."
 
 [[card]]
 guid = "NV8l%BNgr^"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "More layers vs thicker copper: which helps more, and when?"
-back = "More layers. It only matters when the copper area is small."
+front = "In Infineon's D2PAK study, what helped more with limited drain copper: more layers or thicker copper?"
+back = "More layers helped more on the tested boards. Either change mattered less with a larger drain copper area."

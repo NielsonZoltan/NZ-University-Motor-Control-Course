@@ -32,8 +32,9 @@ measurement needs $t_{min}$. Then a leg is measurable only while
 $$D \le D_{max} = 1 - \frac{t_{min}}{T}$$
 
 Example (illustrative numbers, not measured): 20 kHz ($T$ = 50 µs) and $t_{min}$ = 2 µs give $D_{max}$ = 96 %.
-With three shunts, at most one phase is above that at a time (in centre-aligned [[Space Vector Modulation|SVM]] the
-duties are centred, so only the largest one runs high), so two good phases always remain.
+Centre-aligned [[Space Vector Modulation|SVM]] makes it practical to sample two phases near the same carrier extremum.
+Verify both low-side intervals meet the timing budget over the full modulation range. If two intervals are too short,
+reserve more sampling time or adjust the modulation.
 
 **Clarke gets simpler** with $i_c$ eliminated (amplitude-invariant, [[Clarke and Park Transforms]]):
 
@@ -43,9 +44,8 @@ $$i_\alpha = i_a,\qquad i_\beta = \frac{i_a + 2\,i_b}{\sqrt3}$$
 - **With only two shunts** (a and b), there is no third phase to fall back on, so phases a and b must never exceed
   $D_{max}$: a lower modulation limit, losing some of SVM's voltage. With three shunts and dynamic selection you keep almost all
   of it.
-- **The assumption can fail.** A ground fault (current leaking to chassis) or a motor with its neutral connected
-  breaks $i_a+i_b+i_c=0$. With three shunts you can use it as a check: if all three read cleanly and the sum isn't near
-  zero, something is wrong (general practice, not checked against a source).
+- **Check the current sum.** With a separate current path through a neutral or leakage to chassis, the actual phase
+  currents need not sum to zero. Sensor error and differences in sample timing can also produce a nonzero measured sum.
 - **Offsets matter twice:** an offset on a measured phase also lands, negated, on the computed one. Calibrate the zero
   of each channel with the PWM held in a known state (see [[Bootstrap Supply]] for the precharge order).
 - [[Inline Shunt Current Sensing|Inline shunts]] avoid the window problem entirely, at the cost of isolated sensors.
@@ -69,4 +69,5 @@ $$i_\alpha = i_a,\qquad i_\beta = \frac{i_a + 2\,i_b}{\sqrt3}$$
 
 ## Sources
 - Kirchhoff's current law and the $i_\beta$ simplification: derived here from [[Clarke and Park Transforms]].
-- Dynamic two-of-three selection and $D_{max}$: general practice, not checked against a source.
+- TI TIDUCY7, *Current Sensing With <1-µs Settling for 1-, 2-, and 3-Shunt FOC Inverter*, §1.1.1.1–1.1.1.2
+  (low-side sample windows).

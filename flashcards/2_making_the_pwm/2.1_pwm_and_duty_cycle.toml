@@ -10,7 +10,7 @@ back = '\(D = t_{on}/T\)'
 
 [[card]]
 guid = "L#,}IoUeCL"  # permanent Anki ID: don't edit or copy
-front = "Average phase voltage of an inverter leg at duty D"
+front = "Average inverter switch-node voltage at high-side duty D"
 back = '\(\bar v = D\,V_{bus}\)'
 extra = "Measured from the bus negative, ignoring dead time."
 
@@ -26,12 +26,12 @@ Worse: switching loss (f_sw × (E_on + E_off)), less time per period for samplin
 guid = "q~(&<WM~v4"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Why can the same offset be added to all three duties of a 3-phase inverter?"
-back = "A three-wire motor only sees the differences between the legs; a common offset only moves the common-mode voltage."
+back = "In the ideal inverter, the line-to-line average voltages depend on duty differences. A common offset cancels from these differences as long as no duty clips."
 extra = "Space vector modulation uses exactly this freedom."
 
 [[card]]
 guid = "dvZ12>@t>G"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Peak-to-peak current ripple of one leg into inductance L"
+front = "Peak-to-peak inductor ripple for a two-level leg with a nearly fixed load-side voltage"
 back = '\(\Delta I \approx V_{bus}\,D(1-D)/(L\,f_{sw})\), worst at D = 0.5'
-extra = "General practice, not checked against a source; derive it from v = L di/dt."
+extra = "In steady PWM, the average inductor voltage is zero. Ignoring dead time and the change in resistive drop, the on slope is (V_bus − D × V_bus)/L and lasts D/f_sw."

@@ -5,35 +5,36 @@ priority = 1
 
 [[card]]
 guid = "k=z$FHvJ<j"  # permanent Anki ID: don't edit or copy
-front = "Three-phase real power"
-back = '\(P = \sqrt3\, V_{LL,\text{rms}}\, I_{\text{ph,rms}} \cos\varphi\)'
+front = "Real power for a balanced, sinusoidal three-phase load from terminal measurements"
+back = '\(P = \sqrt3\, V_{LL,\text{rms}}\, I_{L,\text{rms}} \cos\varphi\)'
+extra = "Use motor lead current I_L. For a delta winding the current in one winding is smaller than the lead current by √3."
 
 [[card]]
 guid = "F,h(-bK-m/"  # permanent Anki ID: don't edit or copy
-front = "Real vs apparent power"
+front = "Real vs apparent power in a balanced sinusoidal three-phase load"
 back = '''
-Apparent (VA) = V × I
-Real (W) = apparent × cos φ'''
-extra = "Motors typically run at cos φ ≈ 0.85–0.95."
+Apparent (VA) = √3 × line-to-line RMS voltage × RMS line current.
+Real (W) = apparent × cos φ.'''
+extra = "φ is the displacement between phase voltage and current. With distortion, use the actual power factor P/S."
 
 [[card]]
 guid = "yg/_#P,jN|"  # permanent Anki ID: don't edit or copy
-front = "Maximum line-to-line rms voltage from a DC bus with SVPWM"
+front = "Maximum fundamental line-to-line RMS voltage in linear SVPWM"
 back = '\(V_{LL,\text{rms}} = V_{DC}/\sqrt2\)'
 extra = "Sine PWM gets about 87% of that."
 
 [[card]]
 guid = "z:<!>9X)tF"  # permanent Anki ID: don't edit or copy
-front = "rms of a sine wave"
+front = "RMS of a zero-offset sine wave"
 back = '\(\text{rms} = \text{peak}/\sqrt2\)'
 
 [[card]]
 guid = "tW7{dQ+iCU"  # permanent Anki ID: don't edit or copy
-front = "Y connection: line-to-line vs phase voltage"
+front = "Balanced Y connection: line-to-line vs phase-to-neutral RMS voltage"
 back = '\(V_{LL} = \sqrt3\, V_{\text{phase}}\)'
 
 [[card]]
 guid = "csv!W&d@^q"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Maximum board power from the DC bus voltage (SVPWM at full modulation)"
-back = '\(P = \sqrt{3/2}\; V_{DC}\, I_{\text{ph,rms}} \cos\varphi \approx 1.22\, V_{DC}\, I \cos\varphi\)'
+front = "At the linear SVPWM voltage limit, what AC power corresponds to a given RMS line current?"
+back = '\(P \approx \sqrt{3/2}\; V_{DC}\, I_{L,\text{rms}} \cos\varphi\) for a balanced sinusoidal load.'

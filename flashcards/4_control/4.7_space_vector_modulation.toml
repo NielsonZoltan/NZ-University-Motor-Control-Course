@@ -5,7 +5,7 @@ priority = 1
 
 [[card]]
 guid = "N^q1-Is56}"  # permanent Anki ID: don't edit or copy
-front = "How many switch states does a 3-phase inverter have? How many are active?"
+front = "How many normal switch states does a two-level three-phase inverter have? How many are active?"
 back = "8 (2³): 6 active vectors and 2 zero vectors (000, 111)."
 
 [[card]]
@@ -17,7 +17,7 @@ extra = "The six of them are the corners of a hexagon, 60° apart."
 
 [[card]]
 guid = "sY_KYgBwrB"  # permanent Anki ID: don't edit or copy
-front = "Largest phase-voltage peak in the linear range: SVM vs sine PWM"
+front = "Largest fundamental phase-to-neutral voltage peak in the linear range: SVM vs sine PWM"
 back = '''
 SVM: \(V_{DC}/\sqrt3\)
 Sine PWM: \(V_{DC}/2\)'''

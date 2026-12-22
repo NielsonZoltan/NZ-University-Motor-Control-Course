@@ -10,30 +10,30 @@ back = '\(G(s) = \dfrac{1}{R + sL}\)'
 
 [[card]]
 guid = "bAC]GweX[:"  # permanent Anki ID: don't edit or copy
-front = "PI current gains by pole-zero cancellation, bandwidth ω_c"
+front = "Continuous-time PI current gains by pole-zero cancellation, bandwidth ω_c"
 back = '\(K_p = \omega_c L,\quad K_i = \omega_c R\)'
-extra = "General practice, not checked against a source."
+extra = "Assumes a decoupled R–L plant and neglects sampling and PWM delay. Use that axis's inductance L."
 
 [[card]]
 guid = "k]c=6`H8Gs"  # permanent Anki ID: don't edit or copy
-front = "Pole-zero cancellation: the ratio K_i / K_p equals?"
-back = '\(R/L\)'
+front = "If winding resistance increases while L and the PI gains stay fixed, what happens to pole-zero cancellation?"
+back = 'The plant pole \(-R/L\) moves farther from zero. The PI zero \(-K_i/K_p\) stays where it was, so the cancellation is no longer exact.'
 
 [[card]]
 guid = "b):S$*XDjK"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Closed current loop with pole-zero cancellation: what shape and rise time?"
+front = "Ideal continuous-time closed current loop after exact pole-zero cancellation: shape and rise time?"
 back = '''First-order lag, bandwidth \(\omega_c\), \(\tau = 1/\omega_c\), 10–90 % rise ≈ \(2.2\,\tau\)'''
 
 [[card]]
 guid = "N!-bw=X:tK"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Rule of thumb for current-loop bandwidth"
-back = '\(f_c \lesssim f_{PWM}/10\) to \(/20\), and well above the electrical frequency'
-extra = "General practice, not checked against a source. The speed loop sits 5–10 × slower."
+front = "What limits the bandwidth of a digital current loop?"
+back = "Sampling, sensing and PWM update delays reduce phase margin. Choose bandwidth well below the control update rate and verify stability with the actual delays."
+extra = "A rotor-frame PI tracks steady d–q current commands as DC. Electrical frequency also matters through coupling, back-EMF and the number of updates per revolution."
 
 [[card]]
 guid = "KHX&D{g2^T"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "What is integrator windup, and the fix?"
-back = "The output saturates (voltage limit), the error persists and the integrator keeps growing, then overshoots. Fix: clamp to the SVM voltage circle and stop integrating while clamped."
+back = "The integrator builds up while the voltage command is saturated, delaying recovery. One fix is back-calculation: use the difference between the limited and requested voltage vectors to unwind the integrator."

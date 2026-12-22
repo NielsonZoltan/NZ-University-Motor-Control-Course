@@ -11,12 +11,12 @@ outside its conditions.
 **Rules to memorise:**
 - **Every number has conditions.** Read the "Test Conditions" column (temperature, voltage, current, gate drive,
   external parts) before you use a value.
-- **Typical vs max:** typical is what an average part does. Max (or min) is the guaranteed limit. **Design to the
-  guaranteed limit,** for example max R_θJC and max R_DS(on).
-- **Absolute maximum ratings are limits, not operating points.** The part survives at them but isn't meant to run there.
-  A 1200 V FET rating is a limit; the working bus might be 600 V.
-- **"T_C = 25 °C" means a perfect heatsink.** Ratings quoted at that temperature (P_tot, I_D) are best cases. Look for
-  the derated line too, such as I_D at T_C = 100 °C.
+- **Typical vs max:** a typical number is representative. Use the specified worst-case max or min, for example max
+  R_θJC and max R_DS(on), under the conditions you intend to use.
+- **Absolute maximum ratings specify stress limits.** Exceeding them can damage the part. Normal performance is
+  specified separately under the recommended operating and test conditions.
+- **"T_C = 25 °C" means the case is held at 25 °C.** For a warmer case, look for the derating curve or another line
+  such as I_D at T_C = 100 °C.
 - **Read the footnotes.** They hold things like "limited by bond wires" (I_D) and "energies include the snubber"
   (E_on/E_off).
 - **Units get mangled when copied.** µ and Ω often vanish from text pasted out of a PDF, so 220 µJ turns into "220 J".

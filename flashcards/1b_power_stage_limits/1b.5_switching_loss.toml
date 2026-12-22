@@ -7,27 +7,28 @@ priority = 1
 guid = "bai<gwqlw)"  # permanent Anki ID: don't edit or copy
 front = "Switching loss formula"
 back = '\(P_{sw} = f_{sw}\,(E_{on} + E_{off})\)'
+extra = "Use energies per on/off pair at your operating conditions. If they vary with load current, average the event energies over the relevant cycle."
 
 [[card]]
 guid = "Lh[.&mMiHP"  # permanent Anki ID: don't edit or copy
-front = "Scaling datasheet switching energy to your conditions"
+front = "First-pass linear estimate of switching energy at a different voltage and current"
 back = '\(E \approx E_{\text{test}} \cdot \dfrac{V}{V_{\text{test}}} \cdot \dfrac{I}{I_{\text{test}}}\)'
-extra = "Use the hot row of the table (e.g. 150 °C)."
+extra = "Use data at a representative junction temperature and gate drive. If energy curves are available, use them to account for nonlinear behaviour."
 
 [[card]]
 guid = "j3tH:2b&y^"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Sine-wave inverter: average switched current per FET (for switching loss)"
 back = '\(I_{pk}/\pi\)'
-extra = "Averaged over a full electrical cycle: each FET hard-switches during only one half of the sine."
+extra = "This averages one hard-switched sinusoidal half-cycle over a full electrical period, with zero hard-switched current in the other half. It assumes continuous PWM and switching energy proportional to current."
 
 [[card]]
 guid = "mYfn22q-xf"  # permanent Anki ID: don't edit or copy
-front = "Electrical frequency from motor speed"
+front = "Electrical frequency from synchronous motor speed"
 back = '\(f_{\text{elec}} = \dfrac{\text{rpm}}{60} \times \text{pole pairs}\)'
 
 [[card]]
 guid = "f@U@<q#@ep"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Rule of thumb: switching frequency vs electrical frequency"
-back = '\(f_{sw} \gtrsim 10\text{–}20 \times f_{\text{elec}}\)'
+front = "Why choose a PWM frequency well above electrical frequency?"
+back = "Several PWM updates per electrical cycle let the inverter approximate the desired phase waveform. Check the needed ratio against ripple, sensing windows and switching loss."

@@ -32,14 +32,16 @@ How many PWM wires the MCU sends to the [[Gate Drivers|gate drivers]] of one 3-p
 - **ANB high:** single input, OUTA and OUTB complementary from INA alone, INB ignored (3-wire).
 - Either way the DT resistor sets a hardware **minimum** dead time: the driver only adds dead time if the inputs' own
   gap is shorter (NCV51563/D Rev 1 p. 20, 25).
-- ANB has a ~3.3 ms internal filter: it's a [[Straps|strap]], set once, not a signal to toggle (p. 22).
+- ANB has a 3.3 µs typical glitch filter. Use it as a [[Straps|strap]] for the input mode (switching characteristics and
+  Table 2).
 
 **The floating phase.** Six-step (trapezoidal) drive powers two phases and leaves the third **floating** (both its
 switches off) every step. The floating phase is also where sensorless six-step reads the [[Back-EMF]] zero crossing.
-6-wire can float any one leg at will. 3-wire can't: each leg is always either high or low.
+6-wire can hold both switches of any leg off through its PWM inputs. A 3-wire driver needs a separate per-leg enable to
+hold a leg off.
 
-**FOC doesn't need it.** [[Field-Oriented Control|FOC]] with [[Space Vector Modulation|SVM]] switches all three legs
-complementary all the time, so 3-wire is enough for FOC.
+**Basic [[Field-Oriented Control|FOC]] can use 3-wire drive.** [[Space Vector Modulation|SVM]] commands one duty per leg.
+The driver turns each duty into a complementary pair with dead time.
 
 ## Why it matters
 - 3-wire halves the PWM pins and lets a timer without complementary outputs (STM32 TIM2–5) drive an inverter

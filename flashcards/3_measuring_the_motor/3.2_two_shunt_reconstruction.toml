@@ -11,14 +11,14 @@ back = '\(i_a + i_b + i_c = 0 \Rightarrow i_c = -(i_a + i_b)\)'
 [[card]]
 guid = "p*<yZi0Gbu"  # permanent Anki ID: don't edit or copy
 front = "Three low-side shunts: which two phases do you sample each period?"
-back = "The two with the lowest duty (longest low-side windows); compute the third."
+back = "With aligned PWM windows, choose the two phases with the longest usable low-side on-times, usually the lowest high-side duties. Sample where both signals have settled, then compute the third."
 
 [[card]]
 guid = "K90Nt2s1x-"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Maximum duty for a measurable low-side shunt"
 back = '\(D_{max} = 1 - t_{min}/T\)'
-extra = "t_min = ringing + amplifier settling + ADC sample (+ sigma-delta filter delay)."
+extra = "Assumes one contiguous low-side interval of (1 − D)T. Budget dead time, blanking, amplifier settling and ADC acquisition. For sigma-delta, account for the filter aperture and delay."
 
 [[card]]
 guid = "N^~>@fW4};"  # permanent Anki ID: don't edit or copy
@@ -29,5 +29,5 @@ back = '\(i_\alpha = i_a,\quad i_\beta = (i_a + 2 i_b)/\sqrt3\)'
 [[card]]
 guid = "jjZKT`[7RN"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "When does i_a + i_b + i_c = 0 fail?"
-back = "A ground fault (leakage to chassis) or a connected neutral. With three shunts, a non-zero sum is a fault check."
+front = "What can cause a nonzero measured sum of the three phase currents?"
+back = "Current through a neutral or leakage path can make the actual sum nonzero. Sensor offset or samples taken at different times can make the measured sum nonzero too."

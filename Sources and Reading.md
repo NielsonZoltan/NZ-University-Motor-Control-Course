@@ -43,6 +43,12 @@ Series: [C2000 MCUs – motor control](https://www.ti.com/video/series/c2000-mcu
 ## Hardware references
 - TMS320F2838x datasheet SPRSP14E; TRM SPRUII0F.
 
+| Source | What it gives | Notes |
+|---|---|---|
+| TI TIDUCY7, *Current Sensing With <1-µs Settling for 1-, 2-, and 3-Shunt FOC Inverter*, §1.1.1.1–1.1.1.2 | Low-side measurement windows for multiple shunts | [[Two-Shunt Current Reconstruction]] |
+| MathWorks, *Surface Mount PM Controller* and *PMSM Current Controller* | Current regulator gains, voltage saturation and anti-windup | [[PI Current Loop Tuning]] |
+| Imperix, *Discrete control delay identification* | Sources of current-loop delay and how to measure them | [[PI Current Loop Tuning]] |
+
 ## Where these notes came from
 Compiled 2026-11-17 from the Claude project "Motor Control": *Motor Control Learning Log – Coils to FOC* and *Learning
 Notes – TI Sensorless FOC (SPRUJ26 eSMO + PLL) Transcription* (full transcription of §2.3).

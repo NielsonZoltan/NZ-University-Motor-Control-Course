@@ -5,9 +5,11 @@ status: seed
 # Package-Limited Power
 
 ## The idea
-Two different powers flow through a FET:
-- **Power handled** is what flows through it to the motor: $V_{DC} \times I$. You want this large.
-- **Power dissipated** is what's lost as heat in it: [[Conduction Loss]] + [[Switching Loss]]. You want this small.
+The inverter takes power from the DC bus and sends most of it to the motor:
+- **DC input power** is $V_{DC} \times I_{DC,\mathrm{avg}}$ when the bus voltage is nearly constant. Use the average DC bus current here.
+- **Motor electrical power** is input power minus inverter losses. For the balanced sinusoidal case below, calculate it
+  from fundamental line-to-line RMS voltage, RMS motor lead current and power factor.
+- **Power dissipated by each FET** is heat from [[Conduction Loss]] and [[Switching Loss]].
 
 The dissipated power is a tiny fraction (well under 1% in a good SiC stage), but the package can only shed a few watts
 of it. That small number is what limits the large one:
@@ -23,8 +25,8 @@ $$\text{heat path } (R_\theta) \;\rightarrow\; P_{\text{diss,max}} \;\rightarrow
   bond wires), the voltage rating, and the PCB copper. On the example board the thermal limit sits far below the others.
 - **Order of work:** thermal limit per FET → current per FET → current per phase → board power. Do the simple version
   first (conduction only, case at 25 °C), then add realism and compare.
-- **Power goes as the square root of cooling:** $P_{\text{board}} \propto I \propto \sqrt{P_{\text{diss}}}$,
-  when conduction loss dominates and R_DS(on) is taken at a fixed temperature.
+- **Power goes as the square root of allowed dissipation** at fixed output voltage and power factor, when conduction
+  loss dominates and R_DS(on) is taken at a fixed temperature: $P_{\text{board}} \propto I \propto \sqrt{P_{\text{diss}}}$.
 
 ## Why it matters
 It's the honest answer to "how much power can this board do?", and it shows where to spend effort: on the

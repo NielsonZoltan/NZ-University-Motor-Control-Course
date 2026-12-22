@@ -1,7 +1,7 @@
 # Flashcards
 
-Anki cards for the things worth memorising: formulas, rules of thumb and definitions. The explanations live in the
-concept notes (`concepts/`); each deck's `description` names its note.
+Anki cards for principles that help you reason or spot mistakes, with p3 cards for look-up details. Each deck's
+`description` names its concept note.
 
 ## Syncing (close Anki first)
 
