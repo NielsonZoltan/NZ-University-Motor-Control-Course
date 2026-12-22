@@ -30,5 +30,6 @@ back = '\(f_{\text{elec}} = \dfrac{\text{rpm}}{60} \times \text{pole pairs}\)'
 [[card]]
 guid = "f@U@<q#@ep"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Why choose a PWM frequency well above electrical frequency?"
-back = "Several PWM updates per electrical cycle let the inverter approximate the desired phase waveform. Check the needed ratio against ripple, sensing windows and switching loss."
+front = "Rule of thumb: PWM frequency vs electrical frequency, and why?"
+back = '\(f_{sw} \gtrsim 10\text{–}20 \times f_{\text{elec}}\), so each electrical cycle gets enough updates to look like a sine.'
+extra = "A starting point. Then check current ripple, sensing windows and switching loss."

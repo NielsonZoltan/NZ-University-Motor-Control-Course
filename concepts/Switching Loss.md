@@ -27,8 +27,9 @@ $$P_{sw} = f_{sw}\,(E_{on} + E_{off})$$
 
 ## Why it matters
 More frequent switching costs thermal headroom. Choose a PWM rate well above the synchronous motor's electrical
-frequency, $f_{\text{elec}} = \frac{\text{rpm}}{60}\times\text{pole pairs}$, to give the inverter several updates
-per electrical cycle. Check the rate against current ripple, sensing windows and switching loss.
+frequency, $f_{\text{elec}} = \frac{\text{rpm}}{60}\times\text{pole pairs}$, to give the inverter enough updates
+per electrical cycle. As a rule of thumb, start at $f_{sw} \gtrsim 10\text{–}20\times f_{\text{elec}}$, then check
+current ripple, sensing windows and switching loss.
 
 ## In our designs
 Example FET (AIMBG120R080M1): 82.6 + 28.5 = 111.1 µJ at 800 V, 10 A, 175 °C. At 600 V and 30 kHz, that's about 0.57 W per
