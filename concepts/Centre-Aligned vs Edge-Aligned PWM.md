@@ -54,4 +54,4 @@ just before the reset.)
 
 ## Sources
 - RM0486 Rev 4 57.2 (TIM15/16/17 counter modes).
-- Claude walkthrough with Landon, 2026-11-17.
+- Claude walkthrough, 2026-11-17.

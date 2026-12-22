@@ -23,4 +23,4 @@ Protected three ways: dead time from the timer (or the [[Gate Drivers|gate drive
 
 
 ## Sources
-- Claude walkthrough with Landon, 2026-11-17.
+- Claude walkthrough, 2026-11-17.

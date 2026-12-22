@@ -33,7 +33,7 @@ It's the control method for our motors, and the reason for most of the hardware:
 observe. Drives start open-loop or on Halls, then hand off to the observer.
 
 ## In our designs
-- F28386D board: ePWM1–3 make the PWM, SDFM and ADC measure current, eCAP reads Halls, eQEP reads the encoder.
+- On a C2000 such as the F28386D: ePWM makes the PWM, SDFM and ADC measure current, eCAP reads Halls, eQEP reads the encoder.
 - TI's Universal Lab (SPRUJ26A) builds FOC in levels, each proving one layer before the next: 1 = offsets and PWM check,
   2 = open-loop spin, 3 = current loop, 4 = speed loop. Lab 6 follows the same order.
 

@@ -18,7 +18,7 @@ $$\theta_{elec} = P \cdot \theta_{mech} \qquad f_{elec} = P \cdot \frac{\text{rp
 
 $$\text{steps per mechanical revolution} = 6 \cdot P$$
 
-**Worked example (Mik, 2026-11-25):** a 3-phase motor with **3 pole pairs** (6 magnet poles) takes
+**Worked example:** a 3-phase motor with **3 pole pairs** (6 magnet poles) takes
 6 steps × 3 pole pairs = **18 commutation steps per mechanical revolution**. Each step is 60° electrical, but only
 20° mechanical.
 
@@ -43,8 +43,7 @@ about the rotor magnets. A 3-phase motor can have 1, 2, 4, 7 … pole pairs.
 - [[Back-EMF]] constant and [[Motor Identification]] results are often given per electrical radian; convert with $P$.
 
 ## In our designs
-- Mik's flight pumps (10k+ rpm, see the STM32N6 project) need $P$ known early: it sets $f_{elec}$, and with it the PWM
-  frequency and the loop rate the MCU must hit.
+- Get $P$ early in any high-speed design: it sets $f_{elec}$, and with it the PWM frequency and the loop rate the MCU must hit.
 - [[Quadrature Encoders]] count mechanical angle; firmware multiplies by $P$ before the Park transform.
 
 ## Check yourself
@@ -54,10 +53,7 @@ about the rotor magnets. A 3-phase motor can have 1, 2, 4, 7 … pole pairs.
 - Why is a "3-pole" motor never 3 magnet poles?
 
 ## My notes
-- Mik, 2026-11-25: 3-phase motor with 3 pole pairs, 6 steps per pole pair → 18 steps per revolution; one pole pair is
-  the minimum because a magnet always has a N and a S.
 
 ## Sources
-- Conversation with Mik, 2026-11-25 (via Landon).
 - Electrical vs mechanical angle: standard relation, see any motor-drive text (e.g. TI's motor control SDK user
   guides on "motor pole pairs").

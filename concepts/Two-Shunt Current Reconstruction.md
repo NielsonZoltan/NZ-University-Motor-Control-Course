@@ -47,20 +47,16 @@ $$i_\alpha = i_a,\qquad i_\beta = \frac{i_a + 2\,i_b}{\sqrt3}$$
   breaks $i_a+i_b+i_c=0$. With three shunts you can use it as a check: if all three read cleanly and the sum isn't near
   zero, something is wrong (general practice, not checked against a source).
 - **Offsets matter twice:** an offset on a measured phase also lands, negated, on the computed one. Calibrate the zero
-  of each channel with the PWM held in a known state (see [[Bootstrap Supply]] for the precharge order on the F28
-  board).
+  of each channel with the PWM held in a known state (see [[Bootstrap Supply]] for the precharge order).
 - [[Inline Shunt Current Sensing|Inline shunts]] avoid the window problem entirely, at the cost of isolated sensors.
 
 ## In our designs
-- **MONK carrier current sensing is not decided (O-05).** Mik's direction (2026-11-24) is **2 sigma-delta channels**
-  with the current measured at the low side and assigned to a phase by the switching state (carrier Scope and Decisions
-  4.7). That reads like **single-shunt** (one DC-return shunt per inverter) reconstruction, a harder cousin of this
-  note: only one current is visible per active vector, and windows near sector boundaries have to be opened by shifting
-  the PWM. Still open: one shunt per inverter, or two shunts on one inverter. This note's $i_a+i_b+i_c=0$ is the same
-  rule either way.
+- **Single-shunt** reconstruction (one DC-return shunt per inverter) is a harder cousin of this note: only one current is visible
+  per active vector, and windows near sector boundaries have to be opened by shifting the PWM. The rule $i_a+i_b+i_c=0$ is
+  the same.
 - Sigma-delta adds a delay: the sinc filter's latency (e.g. sinc3, OSR 32 at 20 MHz ≈ 5 µs) has to fit inside the
-  window, so $t_{min}$ is larger than for a fast ADC (carrier 4.7, Suggested, not verified).
-- F28386D board power stage: inline shunts on all three phases, so no reconstruction needed there.
+  window, so $t_{min}$ is larger than for a fast ADC (Suggested, not verified).
+- Inline shunts on all three phases need no reconstruction.
 
 ## Check yourself
 - Duties A = 30 %, B = 97 %, C = 55 %, $t_{min}$ = 2 µs, 20 kHz. Which two phases do you sample? Write $i_b$.
@@ -72,7 +68,5 @@ $$i_\alpha = i_a,\qquad i_\beta = \frac{i_a + 2\,i_b}{\sqrt3}$$
 
 
 ## Sources
-- MONK Motor Carrier, *Scope and Decisions* v0.2, 4.7 and O-05 (Mik's 2-SDFM direction, 2026-11-24).
-- *TMS320F28386D Motor Control Board* design doc §12.0–12.1 (inline shunts).
 - Kirchhoff's current law and the $i_\beta$ simplification: derived here from [[Clarke and Park Transforms]].
 - Dynamic two-of-three selection and $D_{max}$: general practice, not checked against a source.

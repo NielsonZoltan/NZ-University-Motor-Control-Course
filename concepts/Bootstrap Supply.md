@@ -27,10 +27,10 @@ Not to be confused with a bootstrap (strap) *pin*: see [[Straps]].
 It removes three isolated supplies from a 3-phase inverter, at the cost of firmware rules.
 
 ## In our designs
-The F28386D board's first power stage goes further and also powers each phase's current sensors (modulator + isolated
-amp, ~15 mA) from that phase's bootstrap rail through a 5 V LDO, as TI's BP-AMC0106 board does. On a 10 µF cap at
-20 kHz that's ~75 mV droop per period, fine while switching. Consequences: precharge before offset calibration, cap the
-duty, and accept no current sensing while the stage is disabled.
+A bootstrap rail can do more than the gate driver: it can also power that phase's isolated current sensors through a small
+5 V LDO, as TI's BP-AMC0106 board does. Example: 15 mA from a 10 µF cap at 20 kHz droops about 75 mV per period, fine while
+switching. Consequences: precharge before offset calibration, cap the duty, and accept no current sensing while the stage
+is disabled.
 
 ## Check yourself
 - Work out the droop: 15 mA load, 50 µs period, 10 µF. What if PWM drops to 5 kHz?
@@ -40,4 +40,4 @@ duty, and accept no current sensing while the stage is disabled.
 
 
 ## Sources
-- *TMS320F28386D Motor Control Board* design doc §10B O-07, §13.1 (Claude project, 2026-10-26).
+- General practice and our own design work; not checked against a source.

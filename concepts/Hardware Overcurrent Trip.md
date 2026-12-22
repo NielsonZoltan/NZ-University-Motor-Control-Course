@@ -21,10 +21,10 @@ A short circuit destroys switches in microseconds; software is too slow and can 
 bridge by itself after the fault clears.
 
 ## In our designs
-F28386D board: the UCC21520 [[Gate Drivers|gate drivers]] have no fault pin, so protection is CMPSS on the isolated-amp
-current signals, SDFM comparators on the bitstreams, CMPSS7 on Vbus (overvoltage while braking) and PS_nFAULT (GPIO9 →
-TZ1) from the power stage. DRV_DIS is a second, independent off path. On the MONK carrier the fault line also clears a
-hardware [[Fault Latch]] that holds the drivers off until firmware re-arms.
+When the [[Gate Drivers|gate drivers]] have no fault pin, build the protection from the MCU's comparators. On a C2000: CMPSS on
+the amplifier current signals, SDFM comparators on the bitstreams, one CMPSS on Vbus (overvoltage while braking), and the
+power stage's fault line on a trip zone. Add a second, independent off path to the drivers' disable pin. A hardware
+[[Fault Latch]] can hold the drivers off until firmware re-arms.
 
 ## Check yourself
 - Why latch the trip instead of letting it clear when the current drops?
@@ -34,4 +34,4 @@ hardware [[Fault Latch]] that holds the drivers off until firmware re-arms.
 
 
 ## Sources
-- *TMS320F28386D Motor Control Board* design doc §4, §6, §12 (Claude project, 2026-10-26).
+- General practice and our own design work; not checked against a source.
