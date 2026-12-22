@@ -28,9 +28,9 @@ back = '''First-order lag, bandwidth \(\omega_c\), \(\tau = 1/\omega_c\), 10–9
 [[card]]
 guid = "N!-bw=X:tK"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "What limits the bandwidth of a digital current loop?"
-back = "Sampling, sensing and PWM update delays reduce phase margin. Choose bandwidth well below the control update rate and verify stability with the actual delays."
-extra = "A rotor-frame PI tracks steady d–q current commands as DC. Electrical frequency also matters through coupling, back-EMF and the number of updates per revolution."
+front = "Digital current loop: rule of thumb for bandwidth, and what limits it?"
+back = '\(f_c \lesssim f_{PWM}/10\) to \(/20\). Sampling, sensing and PWM delays eat phase margin.'
+extra = "A starting point for one update per PWM period; verify stability with the actual delays. The speed loop sits 5–10 × slower. A rotor-frame PI tracks steady d–q current commands as DC. Electrical frequency also matters through coupling, back-EMF and the number of updates per revolution."
 
 [[card]]
 guid = "KHX&D{g2^T"  # permanent Anki ID: don't edit or copy

@@ -27,11 +27,12 @@ rise time ≈ $2.2\,\tau$. You pick **one** number, the bandwidth; the motor's $
 [[Motor Identification]] comes first.
 
 **Picking $\omega_c$:**
-- Keep bandwidth well below the control update rate. Sensing, processing and PWM delays reduce phase margin. Start
-  conservatively and check stability for the actual timing.
+- Keep bandwidth well below the control update rate. Sensing, processing and PWM delays reduce phase margin. Rule of
+  thumb, with one update per PWM period: start at $f_c \lesssim f_{PWM}/10$ to $/20$, then check stability for the
+  actual timing.
 - In the rotating frame, steady d–q current commands are DC. A higher electrical frequency increases coupling and
   back-EMF and gives fewer updates per revolution. Check the available voltage and tracking at the intended speed.
-- Keep the outer speed loop slower than the current loop.
+- Keep the outer speed loop slower than the current loop, typically 5–10 × (rule of thumb).
 
 **Worked example (made-up motor):** $R$ = 0.1 Ω, $L$ = 200 µH, $f_{PWM}$ = 20 kHz, choose $f_c$ = 1 kHz
 ($\omega_c$ = 6283 rad/s): $K_p$ = 1.26 V/A, $K_i$ = 628 V/(A·s). In a discrete loop run once per PWM period the
