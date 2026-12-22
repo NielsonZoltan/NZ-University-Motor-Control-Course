@@ -38,8 +38,9 @@ DRV_DIS ──► inverter ─────────────────�
 | Re-arm while the fault is still present | /CLR held low, Q can't set: stays off |
 
 **Words:** a **D flip-flop** copies its D input to Q on a clock rising edge; **/CLR** (active-low clear) forces Q to 0
-whatever the clock does. An **active-low** signal (the "n" or "/" in its name) means "asserted when low", so a broken
-wire or a missing pull-up reads as a fault: the safe direction.
+whatever the clock does while the asynchronous set input is inactive. An **active-low** signal (the "n" or "/" in
+its name) asserts when low. A break in an open-drain fault wire can leave the receiver at its pulled-up, inactive
+level. Fault-wire continuity needs its own check if the design requires it.
 
 ## Why it matters
 - **No restart by accident.** A fault can't clear itself and restart the bridge; a person or firmware decides.

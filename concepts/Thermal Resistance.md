@@ -27,13 +27,13 @@ chip           case            air
 $$T_J = T_A + P\,(R_{\theta JC} + R_{\theta CA}) \qquad\Longrightarrow\qquad P_{\max} = \frac{T_{J,\max} - T_A}{R_{\theta JC} + R_{\theta CA}}$$
 
 **Rules to memorise:**
-- **The biggest resistance in the chain sets the limit.** The ΔT splits across the resistances like voltage across a
-  divider.
-- **The datasheet's P_tot is an idealised number.** It assumes the case is held at 25 °C (a perfect heatsink, so
-  R_θCA = 0): $P_{tot} = (T_{J,\max} - 25)/R_{\theta JC}$. No real board achieves it.
-- **T_C isn't a datasheet value.** It's set by your board and cooling.
+- **The biggest resistance in the chain causes the largest temperature rise.** The sum of the rises sets the
+  junction-to-ambient rise.
+- **A P_tot rating at T_C = 25 °C assumes the case is held at 25 °C.**
+  Then $P_{tot} = (T_{J,\max} - 25\,^\circ\mathrm C)/R_{\theta JC}$. Include the case-to-ambient path for a board estimate.
+- **Your actual T_C depends on ambient temperature, dissipation and cooling.** The datasheet's T_C is a rating condition.
 - **Use the max R_θJC, not the typical.** Design for the worst part you might receive.
-- **Rth, R_θJC, R_th(j-c) and R_thJC are the same quantity.** Different notations, same number.
+- **JC and j-c both mean junction to case.** If you see Rth without a suffix, check which points it connects.
 - **Look-alike ratings are different things.** R_θJA is the whole path to air, so it depends on the board. Z_th is
   transient thermal impedance, for short pulses, usually a graph. For steady running, use R_θ.
 - **Heat builds up until heat out equals heat in.** That's steady state. The maximum current is the one whose

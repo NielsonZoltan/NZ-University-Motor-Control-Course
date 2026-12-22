@@ -12,7 +12,7 @@ back = "A pin held high or low by a resistor (or tie) that sets a chip's mode, u
 [[card]]
 guid = "E(iPe?rsbj"  # permanent Anki ID: don't edit or copy
 front = "Two boards strap the same pin, one 10 k up, one 10 k down. Result?"
-back = "About half the supply (≈ 1.65 V at 3.3 V): an undefined level, so an undefined mode."
+back = "About half the supply (≈ 1.65 V at 3.3 V) if pin loading is negligible. Compare that voltage with the pin's specified input thresholds to see whether the mode is guaranteed."
 extra = "Example: a module and its carrier board both pull BOOT0."
 
 [[card]]

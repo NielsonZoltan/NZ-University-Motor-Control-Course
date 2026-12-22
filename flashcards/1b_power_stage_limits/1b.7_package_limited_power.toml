@@ -14,26 +14,26 @@ guid = "Jx|{|9pB6x"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Power handled vs power dissipated"
 back = '''
-Handled = V_DC × I, flowing through to the motor (want large).
-Dissipated = conduction + switching loss, as heat (want small).'''
-extra = "The small one limits the large one."
+At nearly constant bus voltage, input power is V_DC × average DC bus current.
+Motor electrical power is input power minus inverter losses. The FETs dissipate conduction and switching losses as heat.'''
+extra = "Use DC bus current for input power. The worked exercise uses RMS motor lead current with fundamental line-to-line RMS voltage and power factor for motor electrical power."
 
 [[card]]
 guid = "J2rr])8lj]"  # permanent Anki ID: don't edit or copy
 front = "Why isn't V_max × I_max a power rating?"
-back = "It skips the thermal steps."
+back = "Voltage and current limits have separate conditions. Output power depends on the operating waveforms and the current the cooling path can sustain."
 extra = "Worked example: 600 V × 30 A = 18 kW naive; about 4 kW once heat is counted."
 
 [[card]]
 guid = "weSuYWStje"  # permanent Anki ID: don't edit or copy
 front = "Board power vs allowed dissipation"
 back = '\(P_{\text{board}} \propto I \propto \sqrt{P_{\text{diss}}}\)'
-extra = "When conduction loss dominates and R_DS(on) is taken at a fixed temperature."
+extra = "At fixed output voltage and power factor, when conduction loss dominates and R_DS(on) is taken at a fixed temperature."
 
 [[card]]
 guid = "y]tC.N}Q%<"  # permanent Anki ID: don't edit or copy
 front = "Limits to check for a power stage (take the lowest)"
-back = "Thermal (R_θ), current rating I_D (often the bond wires), voltage rating, PCB copper."
+back = "Check junction temperature, device and PCB current capacity, and voltage including switching overshoot. Use the most restrictive limit at your operating conditions."
 
 [[card]]
 guid = "l5]wIp-AYL"  # permanent Anki ID: don't edit or copy

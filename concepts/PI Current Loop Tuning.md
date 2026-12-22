@@ -15,22 +15,23 @@ $$v = K_p\,e + K_i\!\int e\,dt,\qquad e = i_{ref} - i_{meas}$$
 **What it controls.** After decoupling (the $\omega L i$ and back-EMF terms of [[Motor Equations in d-q and α-β]] are
 cancelled by feed-forward), each axis is just a resistor and an inductor:
 
-$$v = R\,i + L\frac{di}{dt}\quad\Rightarrow\quad G(s) = \frac{1}{R + sL} \quad (\text{pole at } R/L)$$
+$$v = R\,i + L\frac{di}{dt}\quad\Rightarrow\quad G(s) = \frac{1}{R + sL} \quad (\text{pole at } -R/L)$$
 
-**Tuning by pole-zero cancellation** (the usual starting point, general practice, not checked against a source):
+**Tuning by pole-zero cancellation** (an ideal continuous-time starting point):
 
 $$K_p = \omega_c\,L,\qquad K_i = \omega_c\,R \qquad\Rightarrow\qquad \frac{K_i}{K_p} = \frac{R}{L}$$
 
-The PI's zero ($K_i/K_p$) sits on the motor's pole ($R/L$) and cancels it. What's left is $K_p/(sL) = \omega_c/s$, so the
+The PI's zero ($-K_i/K_p$) sits on the motor's pole ($-R/L$) and cancels it. What's left is $K_p/(sL) = \omega_c/s$, so the
 closed loop is a clean first-order lag with bandwidth $\omega_c$ (rad/s), time constant $\tau = 1/\omega_c$ and 10–90 %
 rise time ≈ $2.2\,\tau$. You pick **one** number, the bandwidth; the motor's $L$ and $R$ give the gains. That's why
 [[Motor Identification]] comes first.
 
-**Picking $\omega_c$** (rules of thumb, general practice, not checked against a source):
-- Well below the sampling rate: $f_c \lesssim f_{PWM}/10$ to $/20$. A digital loop has about 1–1.5 periods of delay
-  (sample, compute, PWM update next period) and that delay eats phase margin.
-- Well above the motor's electrical frequency ([[Pole Pairs and Electrical Angle]]), so it can follow sine currents.
-- The speed loop outside it is slower again, typically 5–10 × below the current loop.
+**Picking $\omega_c$:**
+- Keep bandwidth well below the control update rate. Sensing, processing and PWM delays reduce phase margin. Start
+  conservatively and check stability for the actual timing.
+- In the rotating frame, steady d–q current commands are DC. A higher electrical frequency increases coupling and
+  back-EMF and gives fewer updates per revolution. Check the available voltage and tracking at the intended speed.
+- Keep the outer speed loop slower than the current loop.
 
 **Worked example (made-up motor):** $R$ = 0.1 Ω, $L$ = 200 µH, $f_{PWM}$ = 20 kHz, choose $f_c$ = 1 kHz
 ($\omega_c$ = 6283 rad/s): $K_p$ = 1.26 V/A, $K_i$ = 628 V/(A·s). In a discrete loop run once per PWM period the
@@ -38,7 +39,8 @@ integrator adds $K_i T_s\,e$ = 0.0314 · e per step.
 
 **Anti-windup.** The inverter can only produce $|v| \le V_{DC}/\sqrt3$ ([[Space Vector Modulation]]). If the controller
 asks for more, the current can't follow, the error stays, and the integrator keeps growing ("winds up"), causing a big
-overshoot when the limit lifts. Clamp the output to the voltage circle and stop integrating while clamped.
+overshoot when the limit lifts. One anti-windup method is back-calculation: feed the difference between the limited
+and requested voltage vector back to the integrator so it recovers from saturation.
 
 ## Why it matters
 - Too low a bandwidth: sluggish torque, currents lag at high speed. Too high: noise amplified from the current
@@ -55,8 +57,7 @@ overshoot when the limit lifts. Clamp the output to the voltage circle and stop 
   update.
 - Sigma-delta current sensing (MDF / SDFM) adds filter delay to the loop: count it in the delay budget when you pick
   $\omega_c$.
-- **High-speed motors:** high $f_{elec}$ needs a high loop bandwidth, which needs a high PWM/loop rate and a short sensing
-  delay. Choose those three numbers together.
+- **High-speed motors:** check voltage headroom and current tracking with the actual PWM update rate and sensing delay.
 
 ## Check yourself
 - Derive the closed-loop transfer function with $K_i/K_p = R/L$. Where is its pole?
@@ -69,4 +70,6 @@ overshoot when the limit lifts. Clamp the output to the voltage circle and stop 
 
 ## Sources
 - TI SPRUJ26A §3.5 (build levels; level 3 = current loop), §3.5.4.3 (motor identification).
-- Pole-zero cancellation tuning, bandwidth rules of thumb, anti-windup: general practice, not checked against a source.
+- MathWorks, *Surface Mount PM Controller*, current regulator gains, and *PMSM Current Controller*, equations for
+  voltage saturation and anti-windup.
+- Imperix, *Discrete control delay identification*, source and measurement of loop delays.

@@ -30,9 +30,9 @@ back = '\(P_{\max} = \dfrac{T_{J,\max} - T_A}{R_{\theta JC} + R_{\theta CA}}\)'
 
 [[card]]
 guid = "zVh53(kU%#"  # permanent Anki ID: don't edit or copy
-front = "What does a datasheet's P_tot assume?"
-back = 'Case held at 25 °C: a perfect heatsink, R_θCA = 0. So \(P_{tot} = (T_{J,\max} - 25)/R_{\theta JC}\).'
-extra = "No real board achieves it. AIMBG120R080M1: 150 / 0.89 = 168 W."
+front = "What does a MOSFET's P_tot rating at T_C = 25 °C assume?"
+back = 'The case is held at 25 °C, so \(P_{tot} = (T_{J,\max} - 25\,^\circ\mathrm C)/R_{\theta JC}\).'
+extra = "AIMBG120R080M1 example: 150 °C / 0.89 °C/W ≈ 168 W. For a board-level estimate, include the case-to-ambient path."
 
 [[card]]
 guid = "h{UjEDMduD"  # permanent Anki ID: don't edit or copy
@@ -46,21 +46,21 @@ front = "R_θJC vs R_θJA vs Z_th"
 back = '''
 R_θJC: junction to case (inside the package)
 R_θJA: junction to ambient air (whole path; depends on the board)
-Z_th: transient thermal impedance, for short pulses (a graph)'''
+Z_th: time-dependent thermal impedance used to estimate heating during pulses'''
 
 [[card]]
 guid = "t|yqRKZIOH"  # permanent Anki ID: don't edit or copy
-front = "Which resistance in the thermal chain sets the limit?"
-back = "The biggest one. ΔT splits across the chain like voltage across a divider."
+front = "Which resistance causes the largest temperature rise in a series thermal path?"
+back = "The largest resistance. Each rise is P × R_θ, and their sum determines junction temperature."
 
 [[card]]
 guid = "gXBn,8AP)Y"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "Rth, R_θJC, R_th(j-c), R_thJC: same or different?"
-back = "Same quantity (junction-to-case thermal resistance), different notations."
+back = "The suffix JC or j-c means junction to case. Rth by itself just means thermal resistance. Check which two points it refers to."
 
 [[card]]
 guid = "hY2oirBPS7"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Is T_C (case temperature) a datasheet value?"
-back = "No. It's set by your board and cooling."
+front = "What determines the actual case temperature T_C in your design?"
+back = "Ambient temperature, device dissipation and the cooling path from the case to ambient. Datasheet T_C values are conditions for the corresponding ratings."

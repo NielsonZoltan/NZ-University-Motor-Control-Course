@@ -7,7 +7,7 @@ priority = 2
 guid = "s]flP5G+Vb"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Why latch a fault instead of following the fault line?"
-back = "The fault signal clears itself once the drivers turn off; without a latch the bridge restarts into the same short (hiccup). Off must stay off until firmware re-arms."
+back = "An overcurrent signal can clear when the drivers turn off and current decays. A latch keeps the bridge off after the signal clears, preventing an automatic restart into the same fault."
 
 [[card]]
 guid = "eC~AM#QJv<"  # permanent Anki ID: don't edit or copy
@@ -19,14 +19,14 @@ extra = "Fails safe: if the fault is still present, /CLR is held low and Q stays
 [[card]]
 priority = 3
 guid = "x:,1(;>P=U"  # permanent Anki ID: don't edit or copy
-front = "External fault latch: what clears it?"
-back = "The fault line or the MCU's reset, via the flip-flop's /CLR."
+front = "External fault latch: what forces Q low and disables the drivers?"
+back = "An asserted fault or MCU reset pulls the flip-flop's active-low clear input low."
 
 [[card]]
 priority = 3
 guid = "f_[aa-0z:r"  # permanent Anki ID: don't edit or copy
-front = "Does the NCV51563 ENA pin latch?"
-back = "No: outputs resume when ENA returns high. You have to add the latch."
+front = "On the active-high ENA variant of the NCV51563, what happens when ENA returns high?"
+back = "The outputs can resume following the inputs. Use a separate latch if the fault must hold the drivers off after ENA is released."
 extra = "NCV51563/D Rev 1 p. 3 note 3."
 
 [[card]]
@@ -34,4 +34,4 @@ guid = "ISreweajSP"  # permanent Anki ID: don't edit or copy
 front = "C2000 trip zone: one-shot vs cycle-by-cycle?"
 back = '''
 One-shot: latched, stays tripped until firmware clears it (protection).
-Cycle-by-cycle: clears each PWM period (current limiting).'''
+Cycle-by-cycle: can release at the configured PWM counter event once the trip signal is inactive (current limiting).'''

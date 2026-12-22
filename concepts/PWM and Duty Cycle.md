@@ -17,7 +17,7 @@ winding (an inductor) can't follow the individual pulses; it only feels the **av
 ```
 
 - **Duty cycle** $D = t_{on}/T$, from 0 (always low) to 1 (always high).
-- **Average phase voltage** (measured from GND) $\bar v = D \cdot V_{bus}$, ignoring [[Dead Time]].
+- **Average switch-node voltage** measured from the DC bus negative is $\bar v = D \cdot V_{bus}$, ignoring [[Dead Time]].
 - **Switching frequency** $f_{sw} = 1/T$, typically 10–40 kHz for motor drives; 20 kHz is common because it is just above
   hearing (general practice, not checked against a source). Lab 1 uses 20 kHz.
 
@@ -35,16 +35,16 @@ output flips when the counter crosses a compare value (CCRx / CMPA). $D = \text{
 one count is 0.04 % duty, or 0.24 V on a 600 V bus. Fine resolution comes from a fast timer clock and a low $f_{sw}$.
 
 **Three phases:** only the *differences* between the legs reach a three-wire motor (it has no neutral wire). Adding the
-same amount to all three duties shifts the common-mode voltage and changes nothing the motor sees. That freedom is what
-[[Space Vector Modulation]] uses.
+same amount to all three duties shifts the common-mode voltage and leaves the line-to-line average voltages the same
+as long as the duties stay in range. [[Space Vector Modulation]] uses that freedom.
 
 ## Why it matters
 - **Choosing $f_{sw}$ is a trade-off.** Higher: smaller current ripple, quieter, and the current loop can run faster.
   Lower: less [[Switching Loss]] (it is $f_{sw} \times (E_{on}+E_{off})$), and more time in each period for ADC sampling
   and the control maths.
-- **Ripple:** for one leg driving an inductance $L$, peak-to-peak ripple is about
-  $\Delta I \approx V_{bus}\,D(1-D)/(L\,f_{sw})$, worst at $D = 0.5$ (general practice, not checked against a source;
-  derive it from $v = L\,di/dt$ as an exercise).
+- **Ripple:** for one leg driving an inductance $L$ into a nearly fixed load-side voltage, peak-to-peak ripple is
+  about $\Delta I \approx V_{bus}\,D(1-D)/(L\,f_{sw})$, largest at $D = 0.5$. In steady PWM the average inductor
+  voltage is zero, so the rising slope is approximately $(V_{bus}-D V_{bus})/L$ for an interval $D/f_{sw}$.
 - **$f_{sw}$ must sit well above the motor's electrical frequency** (see [[Pole Pairs and Electrical Angle]]: rule of
   thumb ≥ 10–20 × $f_{elec}$).
 - **Duty limits:** 100 % is not allowed with a [[Bootstrap Supply]] (the cap needs a low-side refresh every period),

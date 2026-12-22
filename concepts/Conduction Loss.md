@@ -13,14 +13,15 @@ Power formulas to have on reflex: $P = VI = I^2R = V^2/R$, from $V = IR$.
 
 **Rules to memorise:**
 - **Use rms current.** Heat goes as I², and rms is the current that heats the same as an equal DC current.
-- **R_DS(on) rises with temperature, so use the hot value.** An 80 mΩ SiC FET (AIMBG120R080M1) goes from 80 mΩ at
-  25 °C to 159 mΩ at 175 °C, about double.
+- **R_DS(on) rises with temperature, so use the hot value.** For AIMBG120R080M1 at 20 V gate drive and 10 A, the
+  typical value rises from 80 mΩ at 25 °C to 159 mΩ at 175 °C.
 - **Interpolate only between neighbouring points:**
   $R(T) = R_1 + (R_2 - R_1)\frac{T - T_1}{T_2 - T_1}$. The curve isn't a straight line. On that FET the slope
   goes from 0.43 to 0.63 mΩ/°C. Check the datasheet's R_DS(on)-vs-temperature figure.
 - **The loss and the temperature depend on each other.** Hotter means more resistance, which means more loss, which
-  means hotter still. Iterate: guess T_J, compute the loss, compute T_J, repeat. It settles in 2 or 3 rounds.
-- **Worst case:** if the datasheet gives a max only at 25 °C, scale the hot typical value by the same max/typ ratio.
+  means hotter still. Iterate: guess T_J, compute the loss, compute T_J, and repeat until the estimate converges.
+- **Worst case:** use the specified hot maximum when available. Applying the 25 °C max/typ ratio to the hot typical
+  value is an estimate and needs separate validation for a design limit.
 - **Current goes as the square root of the allowed heat:** $I = \sqrt{P/R}$. Twice the cooling buys only √2 ≈ 1.41×
   the current.
 - **In an [[Inverter Leg]], the two FETs take turns carrying the phase current,** so each carries about half its

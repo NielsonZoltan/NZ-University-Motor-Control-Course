@@ -11,14 +11,14 @@ back = '\(P_{\text{cond}} = I_{\text{rms}}^2 \cdot R_{DS(on)}(T_J)\)'
 [[card]]
 priority = 3
 guid = "lTmX]Q{5A|"  # permanent Anki ID: don't edit or copy
-front = "Three forms of electrical power"
+front = "Resistor dissipation in terms of voltage, current and resistance"
 back = '\(P = VI = I^2R = V^2/R\)'
 
 [[card]]
 guid = "p_f2-lgS/9"  # permanent Anki ID: don't edit or copy
 front = "Which R_DS(on) do you use for losses?"
 back = "The hot value at the operating junction temperature."
-extra = "It roughly doubles from 25 to 175 °C (AIMBG120R080M1: 80 → 159 mΩ)."
+extra = "For AIMBG120R080M1, the typical value at 20 V gate drive and 10 A rises from 80 to 159 mΩ between 25 and 175 °C. Use a worst-case hot value for design limits when available."
 
 [[card]]
 priority = 3
@@ -36,16 +36,16 @@ extra = "Twice the cooling gives only √2 ≈ 1.41× the current."
 [[card]]
 guid = "c%Xu3[]3/_"  # permanent Anki ID: don't edit or copy
 front = "n identical FETs in parallel: loss per FET?"
-back = "Each carries I/n, so each one's loss drops by n². The total drops by n."
+back = "With equal current sharing and the same total current, each carries I/n. Compared with one FET, each dissipates 1/n² as much and the group dissipates 1/n as much."
 
 [[card]]
 guid = "zt3f<T.dlh"  # permanent Anki ID: don't edit or copy
 front = "Sine-driven inverter leg: each FET's rms current from the phase rms current? When does that shortcut fail?"
-back = '\(I_{\text{FET,rms}} = I_{\text{ph,rms}}/\sqrt2\) over a full electrical cycle. It fails at stall or very low speed, where one FET can carry most of the current.'
+back = '\(I_{\text{FET,rms}} = I_{\text{ph,rms}}/\sqrt2\) when each FET carries half the integrated squared phase current. At stall or over a short thermal window at low speed, one FET can carry most of the current.'
 extra = 'By symmetry each FET gets half of the I² over a cycle (dead time ignored). Otherwise use its own waveform, counting zero while it is off: \(I_{\text{FET,rms}} = \sqrt{\frac{1}{T}\int_0^T i_{\text{FET}}^2\,dt}\)'
 
 [[card]]
 guid = "BwSDfYMy/."  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Why iterate when finding junction temperature and loss?"
-back = "R_DS(on) depends on T_J, which depends on the loss. Guess, compute, repeat: it settles in 2 or 3 rounds."
+back = "R_DS(on) depends on T_J, which depends on the loss. Recalculate with the updated temperature until the estimate converges. Check that the result stays within the model and device limits."
